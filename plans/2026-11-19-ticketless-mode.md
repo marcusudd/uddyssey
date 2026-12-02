@@ -2,7 +2,7 @@ Ticket: none (this repo has no ticket flow) · Date: 2026-11-19 · Status: done 
 
 Adds a ticketless mode to the template so solo projects can run grill →
 plan → branch → check-gate without Jira, plus two fixes found while
-installing into hitta_jobb. Must land before hitta_jobb's
+installing into a solo project. Must land before that project's
 `2026-11-19-repo-setup.md` runs.
 
 ## Steps
@@ -51,13 +51,13 @@ installing into hitta_jobb. Must land before hitta_jobb's
 ## Decisions
 
 - Ticketless is a mode, not a fork of the skills — one source, both
-  workflows. (hitta_jobb grill Q9a: other solo projects need it too.)
+  workflows. (that project's grill Q9a: other solo projects need it too.)
 - The switch lives in a file the installer never touches, so a reinstall
   can't wipe project settings. Same file carries project rules like
   "UI code follows DESIGN.md".
 - Default stays `jira` so existing installs behave exactly as before.
 - Missing backend/frontend is "skipped", not failure — CI must be green
-  before the backend exists (hitta_jobb grill Q11).
+  before the backend exists (that project's grill Q11).
 
 ## Out of scope
 

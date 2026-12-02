@@ -21,7 +21,7 @@ to be switched on by hand:
   names don't link commits to tickets.
 
 There are no PRs and no branch protection in this workflow — main is
-guarded by the ship skill's merge gate instead (see the workflow below).
+guarded by the uddyssey-ship skill's merge gate instead (see the workflow below).
 
 ### Once per person, after you clone
 
@@ -61,7 +61,7 @@ Two honest caveats:
 - **Only Claude Code has been run end to end.** The paths above come from
   Codex's and Cursor's own docs, but nobody has watched a skill fire in
   those two yet. If one doesn't trigger, point your tool at the file
-  directly: "read `.agents/skills/ship/SKILL.md` and follow it."
+  directly: "read `.agents/skills/uddyssey-ship/SKILL.md` and follow it."
 - **Personal skills can hide the repo's.** If you have your own skill with
   the same name (e.g. a personal `research`), it may shadow this repo's
   copy completely. The repo's copy governs — rename or remove your
@@ -75,15 +75,15 @@ Two honest caveats:
 Every change follows the same road:
 
 ```
-   idea  →  grill-me  →  tickets  →  [ rubberduck → plan file ]  →  ship start
+   idea  →  grill-me  →  tickets  →  [ rubberduck → plan file ]  →  uddyssey-ship start
                                                                         ↓
-              handoff  ←  ship merge  ←  ship push  ←  check  ←  the work
+              handoff  ←  uddyssey-ship merge  ←  uddyssey-ship push  ←  check  ←  the work
                           (only when                             (in-loop
                            you ask)                               or goal)
 ```
 
 Two skills run *inside* others rather than beside them: grill-me powers
-rubberduck's question rounds, and ship's start/push/merge modes are what
+rubberduck's question rounds, and uddyssey-ship's start/push/merge modes are what
 goal calls at its edges. If two skills feel like they do the same thing,
 that is usually why.
 
@@ -98,7 +98,7 @@ In words:
    exists: it researches the code, asks only what the code can't answer,
    and lands the outcome as a dated plan file in `plans/` — the ticket
    keeps the what and why, the file owns the how.
-4. **`ship start` creates the branch**, named with the Jira key in
+4. **`uddyssey-ship start` creates the branch**, named with the Jira key in
    uppercase (`feature/PROJ-123-csv-export`). That key is what links your
    commits to the ticket — get it wrong and the link silently never
    happens.
@@ -107,10 +107,10 @@ In words:
    commit to the branch automatically after each green check.
 6. **`check` before you claim anything works.** It runs the same script CI
    runs, so green here means green there.
-7. **`ship push` gets the branch to origin.** Proposed when something is
+7. **`uddyssey-ship push` gets the branch to origin.** Proposed when something is
    achieved, always check-gated — and you see the commits before anything
    leaves your machine. CI runs on every branch push.
-8. **`ship merge` takes it into main — only when you ask.** Four gates,
+8. **`uddyssey-ship merge` takes it into main — only when you ask.** Four gates,
    all mandatory: local check green, branch CI green, your yes with the
    diff on screen — given before main changes at all — and a clean
    merge (any conflict stops it). Regular merges, no squash — old
@@ -133,12 +133,12 @@ Working alone, Jira is overhead. Create `AGENTS.project.md` in the repo
 root with the line `Ticket source: none` and the road gets shorter:
 
 ```
-   idea  →  grill-me  →  plan file  →  goal (or ship start + the work)
+   idea  →  grill-me  →  plan file  →  goal (or uddyssey-ship start + the work)
 ```
 
 Plan files are named `plans/<YYYY-MM-DD>-<slug>.md`, branches
 `feature/<slug>`, and the slug is what you hand to `goal`. Everything
-else stays: check after each step, ship's push and merge gates, the
+else stays: check after each step, uddyssey-ship's push and merge gates, the
 handoff. `tickets` does nothing in this mode. `AGENTS.project.md` is
 also where project-specific rules go — the installer never touches it.
 
@@ -168,7 +168,7 @@ also where project-specific rules go — the installer never touches it.
 | `in-loop` | A no-ticket, no-process mode for poking around, chasing a bug, or trying an idea out. |
 | `goal` | Runs a ticket that already has a plan file from branch to pushed branch unattended, stopping only for a real decision. Never merges to main. |
 | `check` | Runs the project's linters and tests — the same ones CI runs — and reports pass or fail. Never fixes anything itself. |
-| `ship` | Gets the work in: creates the branch, pushes, and — only on your explicit ask — merges into main through the four-point gate. |
+| `uddyssey-ship` | Gets the work in: creates the branch, pushes, and — only on your explicit ask — merges into main through the four-point gate. |
 
 **Support**
 
@@ -185,8 +185,8 @@ also where project-specific rules go — the installer never touches it.
 
 Three pairs are easy to mix up.
 
-**`ship` or `goal`?**
-Both move a ticket forward. `ship` does one step at a time and you drive.
+**`uddyssey-ship` or `goal`?**
+Both move a ticket forward. `uddyssey-ship` does one step at a time and you drive.
 `goal` does the whole run by itself — but only if the ticket already has a
 plan file in `plans/`. No plan file, no `goal`. Both end at a pushed
 branch: merging to main is always a separate, explicit ask.
@@ -224,7 +224,7 @@ touching a fix. If it turns out to be bigger work, it becomes a ticket.
 - **Plan file** (`plans/`) — a dated, committed file
   (`2026-09-01-PROJ-123-csv-export.md`) owning a ticket's "how": Steps,
   Decisions, Out of scope. Written by `rubberduck`, worked by `goal`,
-  closed by `ship merge` with a "Merged to main" line. A re-grill writes
+  closed by `uddyssey-ship merge` with a "Merged to main" line. A re-grill writes
   a new dated file; old ones stay as history.
 - **The brief** (`onboard`) — the short summary of what exists in the
   codebase, kept in your local `.git/` folder.

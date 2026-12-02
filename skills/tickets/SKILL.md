@@ -77,4 +77,4 @@ calls are all in the platform file.
 ## Boundary
 
 The skill ends with tickets in the backlog. Branch, push and merge
-are the ship skill's job.
+are the uddyssey-ship skill's job.

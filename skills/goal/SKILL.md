@@ -1,6 +1,6 @@
 ---
 name: goal
-description: Drive a readied ticket's plan to a pushed branch in one run — branch, work the plan file's steps, check and commit after each, then push through ship's gates. Use when someone wants a ticket run to completion or asks for goal; the plan file must already exist in plans/.
+description: Drive a readied ticket's plan to a pushed branch in one run — branch, work the plan file's steps, check and commit after each, then push through uddyssey-ship's gates. Use when someone wants a ticket run to completion or asks for goal; the plan file must already exist in plans/.
 ---
 
 # goal
@@ -23,7 +23,7 @@ ticket's description. No plan file → offer rubberduck
 
 ## The loop
 
-1. **Start** — ship's start mode (`../ship/SKILL.md`): branch off main,
+1. **Start** — uddyssey-ship's start mode (`../uddyssey-ship/SKILL.md`): branch off main,
    named with the ticket key (ticketless: the slug). Commit the plan file first if it is
    uncommitted.
 2. **Work the plan's Steps, one by one** — delegate as in in-loop's
@@ -34,12 +34,12 @@ ticket's description. No plan file → offer rubberduck
    in-loop's Debugging discipline (red repro before fix). Either way
    the step is done only when the same check reruns green. Debugging
    stuck after honest attempts → stop.
-3. **Push** — ship's push mode. Its gates stand: the check gate, and
+3. **Push** — uddyssey-ship's push mode. Its gates stand: the check gate, and
    the confirmation gate on the commits is goal's one planned stop.
    Report the pushed branch and any deviations from the plan.
 
 Goal ends at the pushed branch. Merging to main is never goal's move —
-that is ship's merge mode, entered only when the user asks for it.
+that is uddyssey-ship's merge mode, entered only when the user asks for it.
 
 ## Deviations
 
@@ -58,7 +58,7 @@ session.
 
 ## Boundary
 
-- Never bypass ship's gates — nothing is pushed without a green check
+- Never bypass uddyssey-ship's gates — nothing is pushed without a green check
   and the user's yes on the commits.
 - Never merge to main.
 - Never touch ticket status — the team moves the cards.

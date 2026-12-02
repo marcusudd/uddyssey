@@ -37,7 +37,7 @@ Workers may write code, inside the repo's rules (AGENTS.md):
   merged.
 - Ticket exists (ticketless mode: a plan file exists) → the normal
   flow applies: branch with the Jira key (ticketless: the slug),
-  checks, push through ship's gates. In-loop is a way of working, not
+  checks, push through uddyssey-ship's gates. In-loop is a way of working, not
   an exemption from the workflow.
 
 ## Debugging

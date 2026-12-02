@@ -5,7 +5,7 @@ description: Take an assigned ticket from picked-up to ready-to-implement — re
 
 # rubberduck
 
-The step between picking a ticket and ship start, for tickets that
+The step between picking a ticket and uddyssey-ship start, for tickets that
 aren't fully thought through. Research first, questions second, and
 everything learned lands in the ticket itself — Jira stays the single
 source, and the implementer may be someone else on another harness.
@@ -54,7 +54,7 @@ reconcile proposal, no tickets skill. Done when the file is written.
    The file owns the "how"; the ticket keeps the what and why —
    nothing duplicated between them. A re-grill later writes a NEW
    dated file; the old one stays as history. The file lands
-   uncommitted — it is committed as the branch's first commit (ship
+   uncommitted — it is committed as the branch's first commit (uddyssey-ship
    start / goal do this) and reaches main with the merge.
 
    **The ticket.** Draft a reconcile proposal for the tickets skill
@@ -70,11 +70,11 @@ reconcile proposal, no tickets skill. Done when the file is written.
 
 Done when the plan file is written, the proposal has passed the gate
 and the tickets skill has reported the updated ticket(s) by browse URL.
-Then offer ship start or goal.
+Then offer uddyssey-ship start or goal.
 
 ## Boundary
 
-- Never implement, never branch — that is ship's job. The plan file
+- Never implement, never branch — that is uddyssey-ship's job. The plan file
   is the one file rubberduck writes.
 - Never touch Jira directly — every write goes through the tickets gate.
 - Ticket content in English, chat in the user's language — as always.

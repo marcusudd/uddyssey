@@ -97,15 +97,15 @@ ask your agent for it by name.
 4. **Plan it** 🦆 — `rubberduck` researches the code, asks only what the
    code can't answer, and writes a dated plan file in `plans/`. The ticket
    keeps the what and why; the plan owns the how.
-5. **Set sail** ⛵ — `ship start` cuts the branch, named with the ticket
+5. **Set sail** ⛵ — `uddyssey-ship start` cuts the branch, named with the ticket
    key so Jira links the commits.
 6. **Do the work** — hands-on with `in-loop`, or unattended with `goal`,
    which works the plan step by step and commits after each green check.
 7. **Prove it** — `check` runs the same linters and tests CI runs. Green
    here means green there.
-8. **Push** 🌊 — `ship push` shows you the commits, then pushes the
+8. **Push** 🌊 — `uddyssey-ship push` shows you the commits, then pushes the
    branch. CI runs on every push.
-9. **Come home** 🏝️ — `ship merge` takes the branch into `main`, only
+9. **Come home** 🏝️ — `uddyssey-ship merge` takes the branch into `main`, only
    when you explicitly ask, and only through its four gates: local check
    green, branch CI green, your yes with the diff in front of you, and a
    clean merge.

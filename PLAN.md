@@ -93,7 +93,7 @@ gates move into ship instead:
    `research/explain-skills-survey.md`,
    `research/progressive-explanation-pedagogy.md`,
    `research/explain-skill-harness-mechanics.md`.
-10. ~~gotcha folder~~ done (2026-09-15) — from minimi (SCRUM-109), one
+10. ~~gotcha folder~~ done (2026-09-15) — from an installed repo, one
     grill round. `docs/gotcha/<category>.md`, one file per category,
     lowercase ASCII names (Windows/macOS normalise unicode differently),
     entries say what *happened*, same commit as the fix, language per
@@ -103,9 +103,9 @@ gates move into ship instead:
     (perishable traps stay in the handoff, month-stable ones are written
     to `docs/gotcha/` and linked — handoff still never commits), one
     line + a vocabulary entry in GUIDE.md. Rejected: a prescribed
-    category set (minimi's names are Swedish, a template list would mix
+    category set (that repo's names are Swedish, a template list would mix
     languages), reading `docs/gotcha/` as a ship gate, changes to any
-    other skill. Remaining: drop the stopgap line from minimi's
+    other skill. Remaining: drop the stopgap line from that repo's
     `CLAUDE.md` in the sync that brings this in.
 
 Later pile: endpoint, component, triage, import-linter/eslint enforcement
@@ -125,7 +125,7 @@ before installing into the group repo.
 ## Live test round 2 — 2026-09-01, fresh target (uddyssey-livetest)
 
 Fresh target repo `~/projects/uddyssey-livetest` (backend/frontend-
-skelett, privat GitHub-repo marcusudd/uddyssey-livetest). Skills körda
+skelett, privat GitHub-repo). Skills körda
 på riktigt i barnsessioner (`claude -p` i targetet, verktygs-allowlist,
 gate-svar via `--resume`). Verifierat grönt:
 
@@ -159,7 +159,7 @@ skrivning.
 
 Kvar från rundan: Jira-legen (tickets/rubberduck/goal end-to-end —
 .env-kopiering till targetet blockerades av harness-klassificeraren,
-Marcus kopierar själv), Codex/Cursor (inga CLI:er på maskinen —
+kopieras för hand), Codex/Cursor (inga CLI:er på maskinen —
 manuellt), onboard --refresh (meningslös tills skrivfyndet är löst).
 
 ## Open points — verification against real services
@@ -188,7 +188,7 @@ manuellt), onboard --refresh (meningslös tills skrivfyndet är löst).
   description-based triggering, and two live variants would still
   confuse. Remaining: shadowing behavior on Codex/Cursor unverified.
   New 2026-09-01: **Cursor ships built-in skills named `goal` and
-  `onboard`** (`~/.cursor/skills-cursor/`, seen on Marcus's machine) —
+  `onboard`** (`~/.cursor/skills-cursor/`, seen on the maintainer's machine) —
   direct name clashes with two of ours. install.sh's warning only looks
   at `~/.claude/skills`, so it stays silent about this.
 
@@ -253,6 +253,18 @@ to start and run this project" from the README when the target is an
 app. Needs research first, then a grill round — possibly together with
 the `.git/` write finding from live test round 2, since both touch
 onboard.
+
+## Open point — skill names collide with harness built-ins
+
+Seen 2026-12-02: Claude Code shipped a built-in `/ship` and refuses to
+load a repo skill of the same name, so our ship skill silently dropped
+out of every installed repo. Fixed by renaming it to `uddyssey-ship` in
+`skills/` and in every installed repo. Cursor already collides on `goal`
+and `onboard`, and install.sh can't see Claude Code's built-ins (no
+folder on disk), so this will happen again. Needs a grill round: prefix
+every skill, prefix only on collision, or a shorter prefix; how to
+detect collisions before users do; how to migrate installed repos.
+Details in `notes/2026-12-02-skill-namnkrock-ship.md` until then.
 
 ## Open point — research skill leaks into the main session
 

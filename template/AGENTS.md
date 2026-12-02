@@ -32,7 +32,7 @@ One setting the skills read from it:
 ## Ticketless mode
 
 For solo projects without Jira. The workflow below stays the same —
-grill, plan file, branch, check after each step, ship's gates — minus
+grill, plan file, branch, check after each step, uddyssey-ship's gates — minus
 the ticket:
 
 - No Jira calls and no tickets skill. Work starts with a grill
@@ -58,13 +58,13 @@ the ticket:
    the branch name and uppercase — that is how Jira links commits
    to the ticket: `feature/PROJ-123-short-description` or
    `fix/PROJ-123-short-description` (e.g. `feature/PROJ-123-login-endpoint`).
-   (Agents: the ship skill's start mode creates the branch.)
+   (Agents: the uddyssey-ship skill's start mode creates the branch.)
 4. Work the plan. Agents commit to the branch automatically after each
    green check (`/check` if you use an agent, otherwise
    `bash .agents/skills/check/check.sh` — CI runs the same script on
    every branch push). Pushes to the branch are proposed — when a plan
    step or the plan is done — and always check-gated.
-5. Merging to main happens only through the ship skill's merge mode,
+5. Merging to main happens only through the uddyssey-ship skill's merge mode,
    only when you explicitly ask for it, and only through its gate:
    local check green, branch CI green, your yes with the diff in front
    of you — before main changes at all — and a clean merge (any
@@ -77,7 +77,7 @@ In ticketless mode, steps 1 and 3 change as described above.
 
 Once a ticket's plan file exists, agents can run steps 3–4 in one go:
 the goal skill branches, works the plan with a check and a commit after
-each step, then pushes the branch through ship's normal gates —
+each step, then pushes the branch through uddyssey-ship's normal gates —
 stopping only when a real decision comes up. Merging to main stays
 yours, always.
 

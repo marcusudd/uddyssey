@@ -1,7 +1,7 @@
 # Ticket platform — Jira Cloud
 
 The one place that knows how to talk to the ticket platform. Skills
-(tickets, ship) describe their workflow and point here for every API
+(tickets, uddyssey-ship) describe their workflow and point here for every API
 call. Switching platforms later means rewriting this file (and
 `.env.example`) — the skills stay untouched.
 
