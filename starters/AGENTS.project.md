@@ -6,8 +6,10 @@ never overwrites it — edit freely.
 
 Ticket source: jira
 
-Change that line to `Ticket source: none` for a solo project without
-Jira (ticketless mode, see `AGENTS.md`).
+The other values: `Ticket source: local` keeps tickets as markdown
+files in `tickets/` (add `Ticket prefix: ABC` to choose the key prefix,
+default `T`), and `Ticket source: none` drops tickets altogether — a
+plan file is the unit of work (ticketless mode, see `AGENTS.md`).
 
 ## Project structure
 

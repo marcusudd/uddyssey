@@ -41,7 +41,9 @@ question; the user can decline.
    plan file's name.
 
 If the ticket has a plan file in `plans/` that is not yet committed,
-the branch's first commit includes it.
+the branch's first commit includes it. With local ticket files
+(`Ticket source: local`), that commit also sets the ticket's status to
+`doing`.
 
 ## push — push the current branch
 
@@ -76,7 +78,8 @@ exceptions — and the user's yes comes before main changes at all:
    is a hard stop — abort with `git merge --abort`, report, and never
    resolve conflicts yourself.
 5. Write the outcome line into the ticket's plan file header
-   ("Merged to main YYYY-MM-DD"), commit it on main, then
+   ("Merged to main YYYY-MM-DD") — with local ticket files, also set
+   the ticket's status to `done` — commit it on main, then
    `git push origin main`.
 
 Merges are regular merges (no squash, no rebase): every branch commit
@@ -88,4 +91,6 @@ gives the one-line-per-plan view.
 
 Ship ends when the push or merge result is reported. It never merges
 without the four gates, never resolves conflicts, never force-pushes,
-and never moves ticket status — the team moves cards on the board.
+and never moves a Jira ticket's status — the team moves cards on the
+board. A local ticket file's status line is the one exception: start
+and merge keep it current, because no board exists to do it.

@@ -308,6 +308,36 @@ quiet), and in uddyssey-livetest without CLAUDE.md a child session
 named `AGENTS.md` as the source of the commit rules and
 uddyssey-greet fired by itself. Codex and Cursor unverified as before.
 
+## Local ticket files — decided and built 2026-12-05
+
+A third ticket source next to `jira` and `none`: `Ticket source: local`
+in `AGENTS.project.md`. One grill round, nine questions.
+
+- Tickets are `tickets/<KEY>-<slug>.md`, committed. Key = prefix +
+  running number; `Ticket prefix:` in `AGENTS.project.md`, default `T`.
+  Same three sections as a Jira ticket, plain markdown, plus `Status:`
+  (`todo | doing | done | dropped`) and `Blocked by:`.
+- **Explicit, never a silent fallback.** Jira configured but
+  credentials missing → stop and offer to switch, which writes the
+  line on the user's yes.
+- **uddyssey-ship moves a local ticket's status** (`doing` at start,
+  `done` in the merge's commit) — no board exists. Jira status stays
+  untouched as before.
+- **Backlog commits go straight to main:** a commit holding nothing but
+  `tickets/` files is the one stated exception to "main only through
+  ship's merge". Never pushed unasked.
+- The platform reference is now three files: `PLATFORM.md` (index:
+  which file for which source, the shared headings, the no-fallback
+  rule), `JIRA.md` (the old content), `LOCAL.md`. Skills still point
+  at `PLATFORM.md` only. This amends "Jira is the ticket source" under
+  Decisions in force.
+- Eval: `gates/tickets-waits-for-yes.sh` — no file before the go, one
+  `T-1` file after, committed on main with only `tickets/`, not pushed.
+  Green on one run.
+
+Next, not built: GitHub Issues as a fourth source and a setup
+questionnaire (2026-12-05) — needs its own grill round.
+
 ## A project's own "green" — decided and built 2026-12-05
 
 Answer to the sweep's biggest finding (re-install destroying local

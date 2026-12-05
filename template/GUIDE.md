@@ -49,8 +49,10 @@ The skills and `AGENTS.md` come from a template and get replaced when
 someone re-installs it. What's specific to this repo goes in files the
 install never overwrites:
 
-- **`AGENTS.project.md`** — where files go, the ticket source, any rule
-  of your own. It wins over `AGENTS.md` where they disagree.
+- **`AGENTS.project.md`** — where files go, any rule of your own, and
+  the ticket source: `jira` (default), `local` for tickets as markdown
+  files in `tickets/` with no account needed, or `none` for no tickets
+  at all. It wins over `AGENTS.md` where they disagree.
 - **`check.project.sh`** — what "green" means here, if it isn't the
   default (uv + ruff + mypy + pytest in `backend/`, a build in
   `frontend/`). Another test runner, a migration before the tests, a

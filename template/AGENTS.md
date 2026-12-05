@@ -28,6 +28,9 @@ One setting the skills read from it:
 
 - `Ticket source: jira` — the default, also when the file or the line
   is missing.
+- `Ticket source: local` — tickets are markdown files in `tickets/`,
+  named `<KEY>-<slug>.md`. Same workflow as Jira, no account needed.
+  `Ticket prefix: ABC` sets the key prefix (default `T`).
 - `Ticket source: none` — ticketless mode, below.
 
 ## Ticketless mode
@@ -46,18 +49,19 @@ the ticket:
 
 ## Workflow: ticket → plan → branch → main
 
-1. Every change starts with a Jira ticket in the backlog (agents: the
-   uddyssey-tickets skill drafts and creates them — it needs Jira credentials,
-   see `.env.example`).
+1. Every change starts with a ticket in the backlog — a Jira issue, or
+   a file in `tickets/` when the ticket source is `local` (agents: the
+   uddyssey-tickets skill drafts and creates them; Jira needs
+   credentials, see `.env.example`).
 2. Ticket not fully thought through? Optional: run uddyssey-rubberduck first — the
    uddyssey-rubberduck skill researches the codebase, settles the open decisions
    with you and lands them as a dated plan file in `plans/` before any
    branch is cut. The ticket keeps the what and why; the plan file owns
    the how. Plan files are committed (with the branch's first commit)
    and stay as history — a re-grill writes a new dated file.
-3. Branch off main, named after the ticket's Jira key. The key must be in
-   the branch name and uppercase — that is how Jira links commits
-   to the ticket: `feature/PROJ-123-short-description` or
+3. Branch off main, named after the ticket's key. The key must be in
+   the branch name and uppercase — that is what links the commits
+   to the ticket (and how Jira finds them): `feature/PROJ-123-short-description` or
    `fix/PROJ-123-short-description` (e.g. `feature/PROJ-123-login-endpoint`).
    (Agents: the uddyssey-ship skill's start mode creates the branch.)
 4. Work the plan. Agents commit to the branch automatically after each
@@ -75,6 +79,9 @@ the ticket:
    are regular merges — no squash, so branch history stays reachable
    from main and old branches are always safe to delete. Never push to
    main by hand. No PRs — CI on every branch push replaces them.
+   One exception to "main only through merge mode": a commit that
+   holds nothing but local ticket files under `tickets/` goes straight
+   to main, so the backlog never lives on a feature branch.
 
 In ticketless mode, steps 1 and 3 change as described above.
 
@@ -100,7 +107,7 @@ your main session's context lean.
   is allowed, never required.
 - Subject: imperative mood, lowercase after the colon, hard limit 72
   chars, no period, no emojis
-- No Jira key in the subject — the branch name carries the ticket link
+- No ticket key in the subject — the branch name carries the ticket link
 - Body only when the why isn't obvious from the diff
 - No AI attribution (`Co-Authored-By: Claude`, "Generated with", etc.)
 - Never `--no-verify`, never force-push shared branches
