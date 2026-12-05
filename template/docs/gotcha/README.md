@@ -25,5 +25,5 @@ commit as the fix it came from.
 
 Before you start on an area you haven't touched, and whenever something
 fails without an obvious cause. Agents: the rule lives in `AGENTS.md`
-under Gotchas; the handoff skill sends month-stable traps here and keeps
+under Gotchas; the uddyssey-handoff skill sends month-stable traps here and keeps
 the perishable ones in the handoff.

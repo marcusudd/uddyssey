@@ -3,9 +3,9 @@
 # Assumes the repo layout is backend/ + frontend/ — adjust paths if yours differs.
 # A side without its pyproject.toml / package.json is skipped, not failed.
 #
-# The checks themselves live in .agents/skills/check/check.sh — the same
+# The checks themselves live in .agents/skills/uddyssey-check/check.sh — the same
 # script agents and humans run locally. Edit that file, not this one.
-name: CI
+name: uddyssey-CI
 
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
         run: uv sync
         working-directory: backend
       - if: hashFiles('backend/pyproject.toml') != ''
-        run: bash .agents/skills/check/check.sh backend
+        run: bash .agents/skills/uddyssey-check/check.sh backend
 
   frontend:
     runs-on: ubuntu-latest
@@ -36,7 +36,7 @@ jobs:
         run: npm ci
         working-directory: frontend
       - if: hashFiles('frontend/package.json') != ''
-        run: bash .agents/skills/check/check.sh frontend
+        run: bash .agents/skills/uddyssey-check/check.sh frontend
 
   ml:
     runs-on: ubuntu-latest
@@ -49,4 +49,4 @@ jobs:
         run: uv sync
         working-directory: ml
       - if: hashFiles('ml/pyproject.toml') != ''
-        run: bash .agents/skills/check/check.sh ml
+        run: bash .agents/skills/uddyssey-check/check.sh ml

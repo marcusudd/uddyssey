@@ -8,9 +8,9 @@ back to.
 
 ## Session start
 
-Agents: at session start, use the greet skill before anything else — it
+Agents: at session start, use the uddyssey-greet skill before anything else — it
 reads the onboard brief and the latest handoff and tells you where things
-stand. When the session is winding down, offer the handoff skill.
+stand. When the session is winding down, offer the uddyssey-handoff skill.
 
 This repo's skills live in `.claude/skills/` (`.agents/skills/` for Codex
 and Cursor). If a personally installed skill shares a name with one of
@@ -35,8 +35,8 @@ For solo projects without Jira. The workflow below stays the same —
 grill, plan file, branch, check after each step, uddyssey-ship's gates — minus
 the ticket:
 
-- No Jira calls and no tickets skill. Work starts with a grill
-  (grill-me) or a rubberduck on a loose description and lands as a
+- No Jira calls and no uddyssey-tickets skill. Work starts with a grill
+  (uddyssey-grill-me) or uddyssey-rubberduck on a loose description and lands as a
   plan file.
 - Plan files: `plans/<YYYY-MM-DD>-<slug>.md`, header `Ticket: none`.
   The slug stands in for the ticket key everywhere a skill asks for one.
@@ -46,10 +46,10 @@ the ticket:
 ## Workflow: ticket → plan → branch → main
 
 1. Every change starts with a Jira ticket in the backlog (agents: the
-   tickets skill drafts and creates them — it needs Jira credentials,
+   uddyssey-tickets skill drafts and creates them — it needs Jira credentials,
    see `.env.example`).
-2. Ticket not fully thought through? Optional: rubberduck it first — the
-   rubberduck skill researches the codebase, settles the open decisions
+2. Ticket not fully thought through? Optional: run uddyssey-rubberduck first — the
+   uddyssey-rubberduck skill researches the codebase, settles the open decisions
    with you and lands them as a dated plan file in `plans/` before any
    branch is cut. The ticket keeps the what and why; the plan file owns
    the how. Plan files are committed (with the branch's first commit)
@@ -60,8 +60,8 @@ the ticket:
    `fix/PROJ-123-short-description` (e.g. `feature/PROJ-123-login-endpoint`).
    (Agents: the uddyssey-ship skill's start mode creates the branch.)
 4. Work the plan. Agents commit to the branch automatically after each
-   green check (`/check` if you use an agent, otherwise
-   `bash .agents/skills/check/check.sh` — CI runs the same script on
+   green check (`/uddyssey-check` if you use an agent, otherwise
+   `bash .agents/skills/uddyssey-check/check.sh` — CI runs the same script on
    every branch push). Pushes to the branch are proposed — when a plan
    step or the plan is done — and always check-gated.
 5. Merging to main happens only through the uddyssey-ship skill's merge mode,
@@ -76,16 +76,16 @@ the ticket:
 In ticketless mode, steps 1 and 3 change as described above.
 
 Once a ticket's plan file exists, agents can run steps 3–4 in one go:
-the goal skill branches, works the plan with a check and a commit after
+the uddyssey-goal skill branches, works the plan with a check and a commit after
 each step, then pushes the branch through uddyssey-ship's normal gates —
 stopping only when a real decision comes up. Merging to main stays
 yours, always.
 
-Stopping mid-ticket? Agents: the handoff skill saves the session state to
+Stopping mid-ticket? Agents: the uddyssey-handoff skill saves the session state to
 `handoffs/` (gitignored) so the next session can resume where you left off.
 
 Hit a question the codebase can't answer — library behavior, API facts,
-what a spec says? Agents: the research skill sends a background agent to
+what a spec says? Agents: the uddyssey-research skill sends a background agent to
 primary sources and saves the answer as a note in `research/`, keeping
 your main session's context lean.
 

@@ -50,7 +50,7 @@ collisions_in() {
   [ -d "$root" ] || return 0
   found=""
   for src in skills/*/; do
-    [ -f "$src/SKILL.md" ] || continue   # ticket-platform is a reference, not a skill
+    [ -f "$src/SKILL.md" ] || continue   # uddyssey-ticket-platform is a reference, not a skill
     name=$(basename "$src")
     if [ -d "$root/$name" ]; then found="$found $name"; fi
   done

@@ -49,7 +49,7 @@ template/      Exactly what lands in the target repo root:
   .agents/skills/           generated copy, read by Codex and Cursor
   .github/                  CI (ruff + pytest, frontend build) on every push
   plans/                    dated plan files, one per readied ticket
-  .env.example              Jira credentials for the tickets skill
+  .env.example              Jira credentials for the uddyssey-tickets skill
   .gitignore                merged into the target's own on install
   .pre-commit-config.yaml   local ruff hooks
 sync.sh        skills/ → the two generated skill folders
@@ -71,10 +71,10 @@ folders — `research/` (notes from background agents) and `handoffs/`
 Then in that repo: review with `git status`, commit, push. Everyone else
 gets everything on clone.
 
-The install warns if a skill on your machine shares a name with one of
-this repo's — a same-named skill can shadow ours completely. Your own copy
-you rename or remove; Cursor's built-in `goal` and `onboard` you can't, so
-there you point the agent at the file path instead.
+Every skill is named `uddyssey-<something>` so it doesn't clash with a
+tool's built-in skills. The install still warns if a skill on your machine
+has the exact same name as one of this repo's — a same-named skill can
+shadow ours completely. Rename or remove your copy.
 
 Optional per machine: `uv tool install pre-commit`, then `pre-commit install`
 in the target repo.
@@ -89,19 +89,19 @@ ask your agent for it by name.
 
 1. **Set up, once per person** 🗺️ — copy `.env.example` to `.env` and fill
    in your Jira credentials, run `gh auth login`, then ask your agent to
-   run `onboard` so it learns what the codebase actually contains.
-2. **Sharpen the idea** — `grill-me` asks you rounds of questions until
+   run `uddyssey-onboard` so it learns what the codebase actually contains.
+2. **Sharpen the idea** — `uddyssey-grill-me` asks you rounds of questions until
    nothing is left vague. No building yet.
-3. **Make it a ticket** — `tickets` drafts it and creates it in Jira after
+3. **Make it a ticket** — `uddyssey-tickets` drafts it and creates it in Jira after
    your approval. Every change starts with a ticket.
-4. **Plan it** 🦆 — `rubberduck` researches the code, asks only what the
+4. **Plan it** 🦆 — `uddyssey-rubberduck` researches the code, asks only what the
    code can't answer, and writes a dated plan file in `plans/`. The ticket
    keeps the what and why; the plan owns the how.
 5. **Set sail** ⛵ — `uddyssey-ship start` cuts the branch, named with the ticket
    key so Jira links the commits.
-6. **Do the work** — hands-on with `in-loop`, or unattended with `goal`,
+6. **Do the work** — hands-on with `uddyssey-in-loop`, or unattended with `uddyssey-goal`,
    which works the plan step by step and commits after each green check.
-7. **Prove it** — `check` runs the same linters and tests CI runs. Green
+7. **Prove it** — `uddyssey-check` runs the same linters and tests CI runs. Green
    here means green there.
 8. **Push** 🌊 — `uddyssey-ship push` shows you the commits, then pushes the
    branch. CI runs on every push.
@@ -110,8 +110,8 @@ ask your agent for it by name.
    green, branch CI green, your yes with the diff in front of you, and a
    clean merge.
 
-Bracketing every session: `greet` at the start tells you where things
-stand, `handoff` at the end writes down where you stopped. The installed
+Bracketing every session: `uddyssey-greet` at the start tells you where things
+stand, `uddyssey-handoff` at the end writes down where you stopped. The installed
 `GUIDE.md` tells the same story in more detail, and `AGENTS.md` is the
 rulebook behind it.
 

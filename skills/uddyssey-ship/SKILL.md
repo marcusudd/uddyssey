@@ -7,9 +7,9 @@ description: Take a ticket from branch to merged work on main — start the bran
 
 The delivery wrapper around the workflow in AGENTS.md: ticket → branch →
 main. Three modes, one skill — they share the gates below. Every mode
-needs a ticket key; without a ticket, stop and offer the tickets skill
+needs a ticket key; without a ticket, stop and offer the uddyssey-tickets skill
 instead. Platform calls (ticket fetch, key rules):
-`../ticket-platform/PLATFORM.md`.
+`../uddyssey-ticket-platform/PLATFORM.md`.
 
 In ticketless mode (`Ticket source: none` in `AGENTS.project.md`, see AGENTS.md)
 there is no ticket and no platform call: every mode needs a plan file in
@@ -20,7 +20,7 @@ question; the user can decline.
 
 ## Gates
 
-- **Check gate** — before anything is pushed or merged, run the check
+- **Check gate** — before anything is pushed or merged, run the uddyssey-check
   skill and stop on failure: report, don't fix. Only the user's explicit
   "push anyway" overrides a red check.
 - **Confirmation gate** — show what is about to leave the machine
@@ -58,7 +58,7 @@ completed — never push unasked.
 ## merge — take the branch into main
 
 Entered only when the user explicitly asks for it — never offered as a
-default next step, never run from goal. Four gates, in order, no
+default next step, never run from uddyssey-goal. Four gates, in order, no
 exceptions — and the user's yes comes before main changes at all:
 
 1. Check gate on the branch.

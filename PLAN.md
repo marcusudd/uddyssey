@@ -186,7 +186,8 @@ manuellt), onboard --refresh (meningslös tills skrivfyndet är löst).
   governs on a name clash. Prefixed names (uddyssey-grill-me) were
   considered and rejected — a prefix only fixes /name invocation, not
   description-based triggering, and two live variants would still
-  confuse. Remaining: shadowing behavior on Codex/Cursor unverified.
+  confuse. **Reversed 2026-12-05** — see "Skill names" below.
+  Remaining: shadowing behavior on Codex/Cursor unverified.
   New 2026-09-01: **Cursor ships built-in skills named `goal` and
   `onboard`** (`~/.cursor/skills-cursor/`, seen on the maintainer's machine) —
   direct name clashes with two of ours. install.sh's warning only looks
@@ -254,17 +255,32 @@ app. Needs research first, then a grill round — possibly together with
 the `.git/` write finding from live test round 2, since both touch
 onboard.
 
-## Open point — skill names collide with harness built-ins
+## Skill names — every skill is prefixed `uddyssey-` (decided 2026-12-05)
 
-Seen 2026-12-02: Claude Code shipped a built-in `/ship` and refuses to
-load a repo skill of the same name, so our ship skill silently dropped
-out of every installed repo. Fixed by renaming it to `uddyssey-ship` in
-`skills/` and in every installed repo. Cursor already collides on `goal`
-and `onboard`, and install.sh can't see Claude Code's built-ins (no
-folder on disk), so this will happen again. Needs a grill round: prefix
-every skill, prefix only on collision, or a shorter prefix; how to
-detect collisions before users do; how to migrate installed repos.
-Details in `notes/2026-12-02-skill-namnkrock-ship.md` until then.
+Claude Code shipped a built-in `/ship` on 2026-12-02 and refuses to load
+a repo skill of the same name, so ours silently dropped out of every
+installed repo. Cursor already collided on `goal` and `onboard`, and
+install.sh can't see Claude Code's built-ins (no folder on disk).
+Decision: every folder in `skills/` is `uddyssey-<name>`, including the
+reference folder `uddyssey-ticket-platform` — folder name, frontmatter
+`name`, heading and every cross-reference. Trigger phrases in
+descriptions stay plain words ("asks to rubberduck a ticket"). This
+reverses the 2026-08-28 rejection of prefixed names further up.
+
+Verified 2026-12-05: no broken relative links or old paths, install into
+a fresh repo, check.sh green at the new path, and eight `claude -p`
+child sessions in uddyssey-livetest (greet, check, grill-me, goal, ship
+start, rubberduck, handoff, in-loop) — all 12 skills listed under the
+new names, greet and grill-me fire on description alone, and every
+hand-off between skills names the prefixed skill.
+
+Still open:
+
+- **Migrating installed repos.** Only uddyssey-livetest is done (old
+  folders removed by hand, then install). the other installed repos still
+  have the old names. install.sh never deletes, so a plain re-install
+  would leave both sets side by side.
+- Codex and Cursor still unverified, as for everything else.
 
 ## Open point — research skill leaks into the main session
 
