@@ -243,3 +243,7 @@ touching a fix. If it turns out to be bigger work, it becomes a ticket.
 - **Gotcha** (`docs/gotcha/`) — a committed, shared trap: what happened,
   what the wrong first guess was, what fixed it. One file per category.
   The handoff keeps what rots; this keeps what stays true.
+- **Feedback** (`docs/uddyssey-feedback.md`) — one line when the setup
+  itself got in your way: a skill that misfired, a rule you had to work
+  around. A gotcha is about this project; feedback is about the skills,
+  and goes back to whoever maintains them.

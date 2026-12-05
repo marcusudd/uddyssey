@@ -70,7 +70,15 @@ fi
 if [ -f "$TARGET/.gitignore" ]; then
   cp "$TARGET/.gitignore" "$TARGET/.gitignore.pre-install"
 fi
+# The feedback log is the team's own once it exists — keep theirs
+FEEDBACK="$TARGET/docs/uddyssey-feedback.md"
+if [ -f "$FEEDBACK" ]; then
+  cp "$FEEDBACK" "$FEEDBACK.pre-install"
+fi
 cp -R template/. "$TARGET"/
+if [ -f "$FEEDBACK.pre-install" ]; then
+  mv "$FEEDBACK.pre-install" "$FEEDBACK"
+fi
 if [ -f "$TARGET/.gitignore.pre-install" ]; then
   while IFS= read -r line; do
     grep -qxF "$line" "$TARGET/.gitignore.pre-install" \

@@ -111,6 +111,14 @@ folder before you start on an area you haven't touched, and when
 something fails without an obvious cause. The conventions are in
 `docs/gotcha/README.md`.
 
+## Feedback on this setup
+
+When a skill, this file, the check script or CI gets in the way — it
+misfires, you work around it, you edit it locally, or it lacks something
+the work needed — propose one line for `docs/uddyssey-feedback.md` and
+add it once the user says yes: date, which part, what happened. Keep
+project detail out of it.
+
 ## Project structure
 
 The repo is `backend/` + `frontend/`. New files go where the trees below
