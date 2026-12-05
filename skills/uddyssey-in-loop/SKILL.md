@@ -1,6 +1,6 @@
 ---
 name: uddyssey-in-loop
-description: Freeform exploration mode — investigate, debug or prototype without the ticket workflow, delegating discovery and edits to subagents to keep the main context lean. Use when someone wants to explore, troubleshoot or experiment outside the ticket flow, or asks for uddyssey-in-loop.
+description: Freeform exploration mode — investigate, debug or prototype without the ticket workflow, delegating discovery and edits to subagents to keep the main context lean. Use when someone wants to explore, troubleshoot or experiment outside the ticket flow — "no ticket for this", "let's poke around", "just look into why…" — even when the first question looks small enough to answer directly, or when they ask for in-loop.
 ---
 
 # uddyssey-in-loop
