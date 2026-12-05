@@ -41,8 +41,7 @@ Codex or Cursor; only Claude Code has been run end to end.
 skills/        Source for all skills — the only place you edit one.
                skills/<name>/SKILL.md, plus any files it bundles.
 template/      Exactly what lands in the target repo root:
-  AGENTS.md                 how we work — read by Codex and Cursor
-  CLAUDE.md                 imports AGENTS.md so Claude Code reads the same
+  AGENTS.md                 how we work — read by all three tools
   GUIDE.md                  the team's how-to: setup per tool, the
                             workflow, what each skill does
   .claude/skills/           generated copy, read by Claude Code
@@ -75,6 +74,12 @@ Every skill is named `uddyssey-<something>` so it doesn't clash with a
 tool's built-in skills. The install still warns if a skill on your machine
 has the exact same name as one of this repo's — a same-named skill can
 shadow ours completely. Rename or remove your copy.
+
+Running it again later is how a repo gets a newer version of the template.
+It removes the skill folders an earlier install generated (so renamed or
+dropped skills don't linger) and a `CLAUDE.md` that only says `@AGENTS.md`
+— Claude Code reads `AGENTS.md` directly since v2.1.277, and only while no
+`CLAUDE.md` exists. Your own skills and your own `CLAUDE.md` are left alone.
 
 Optional per machine: `uv tool install pre-commit`, then `pre-commit install`
 in the target repo.

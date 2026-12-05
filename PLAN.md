@@ -276,11 +276,37 @@ hand-off between skills names the prefixed skill.
 
 Still open:
 
-- **Migrating installed repos.** Only uddyssey-livetest is done (old
-  folders removed by hand, then install). the other installed repos still
-  have the old names. install.sh never deletes, so a plain re-install
-  would leave both sets side by side.
+- **Migrating installed repos.** Only uddyssey-livetest is done.
+  the other installed repos still have the old names — re-running install.sh
+  now handles it (see "Install" below).
 - Codex and Cursor still unverified, as for everything else.
+
+## Install — CLAUDE.md dropped, re-install cleans up (decided 2026-12-05)
+
+Research: `research/agents-md-harness-support-2026-12.md`. Claude Code
+reads `AGENTS.md` natively since v2.1.277 (v2.1.281 on Bedrock or with
+telemetry off), but only while no `CLAUDE.md` / `CLAUDE.local.md` exists
+in the working directory or above. It still does not read
+`.agents/skills/`, so the two skill folders stay.
+
+- `template/CLAUDE.md` is gone. GUIDE.md states the minimum version
+  (not enforced by install.sh) and the trap: a personal
+  `CLAUDE.local.md` silently switches `AGENTS.md` off unless it contains
+  `@AGENTS.md`.
+- install.sh removes a target `CLAUDE.md` only when its whole content is
+  `@AGENTS.md`; any other `CLAUDE.md` stays and gets a warning.
+- install.sh removes skill folders whose `SKILL.md` carries sync.sh's
+  marker before copying, plus the unmarked old `ticket-platform/` when
+  it holds nothing but `PLATFORM.md`. A team's own skills are never
+  touched. This closes the skill half of "re-install never deletes";
+  other dropped template files (`.github/ISSUE_TEMPLATE/`) still linger.
+- The same-name collision warning stays as is.
+
+Verified 2026-12-05 on Claude Code 2.1.337: two old-style repos
+migrated (own skill kept, own CLAUDE.md kept with warning, second run
+quiet), and in uddyssey-livetest without CLAUDE.md a child session
+named `AGENTS.md` as the source of the commit rules and
+uddyssey-greet fired by itself. Codex and Cursor unverified as before.
 
 ## Open point — research skill leaks into the main session
 
@@ -314,10 +340,12 @@ directory differs:
   `.codex/skills/`.
 - Cursor reads `.agents/skills/` and `.cursor/skills/`, plus
   `.claude/skills/` and `.codex/skills/` for compatibility.
-- Claude Code reads **only** `.claude/skills/` — never `.agents/`.
+- Claude Code reads **only** `.claude/skills/` — never `.agents/`
+  (re-checked 2026-12-05).
 
 So Claude Code forces the second copy; nothing can collapse it to one
-folder. `AGENTS.md` is read automatically by both Codex (git root down
+folder. `AGENTS.md` is read automatically by Claude Code (since
+v2.1.277, when no CLAUDE.md exists — see "Install" above), by Codex (git root down
 to cwd, closer files win, 32 KiB cap via `project_doc_max_bytes` —
 ours is 5.8 KB) and Cursor (root + nested). All 11 skills use only
 `name` + `description`, which is inside the six spec-portable fields.

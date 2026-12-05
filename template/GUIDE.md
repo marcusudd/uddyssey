@@ -47,7 +47,7 @@ same tools CI uses.
 
 | Tool | What it reads | What you do |
 |---|---|---|
-| **Claude Code** | `.claude/skills/` and `CLAUDE.md` (which imports `AGENTS.md`) | Nothing. It works on clone. |
+| **Claude Code** | `AGENTS.md` at the repo root, skills in `.claude/skills/` | Be on v2.1.281 or later (`claude --version`). |
 | **Codex** | `AGENTS.md` at the repo root, skills in `.agents/skills/` | Nothing to configure. |
 | **Cursor** | `AGENTS.md`, skills in `.agents/skills/` | Nothing to configure. |
 
@@ -56,7 +56,7 @@ works everywhere, only the folder they look in differs. That's why the
 repo ships two copies of every skill: Claude Code reads `.claude/skills/`
 and nothing else, Codex reads `.agents/skills/`, and Cursor reads both.
 
-Two honest caveats:
+Three honest caveats:
 
 - **Only Claude Code has been run end to end.** The paths above come from
   Codex's and Cursor's own docs, but nobody has watched a skill fire in
@@ -67,6 +67,11 @@ Two honest caveats:
   or with your own. If you still have a personal skill with the exact
   same name, it may shadow this repo's copy completely. The repo's copy
   governs — rename or remove your personal one.
+- **A `CLAUDE.md` switches `AGENTS.md` off in Claude Code.** Claude Code
+  reads `AGENTS.md` only while there is no `CLAUDE.md` or
+  `CLAUDE.local.md` in the repo or above it. If you keep a personal
+  `CLAUDE.local.md`, put the line `@AGENTS.md` in it, or the rulebook
+  and the session-start greeting silently disappear for you.
 
 ---
 
