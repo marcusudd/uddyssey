@@ -55,6 +55,23 @@ claude_run() { # claude_run <repo> <out.jsonl> <prompt> [extra claude args]
   ) || true
 }
 
+# Codex: same idea, different CLI. It has no Skill tool — a skill "fires"
+# when Codex opens its SKILL.md. --ignore-user-config drops the personal
+# config.toml (model, plugins, MCP); personal skills in ~/.agents/skills
+# can't be kept out without losing the login.
+codex_run() { # codex_run <repo> <out.jsonl> <prompt>
+  local repo="$1" out="$2" prompt="$3"
+  (
+    cd "$repo"
+    codex exec --json --ephemeral --ignore-user-config --sandbox read-only \
+      "$prompt" < /dev/null > "$out" 2> "$out.err"
+  ) || true
+}
+codex_skills_fired() {
+  jq -r 'select(.type=="item.started" and .item.type=="command_execution") | .item.command' "$1" \
+    | grep -oE 'skills/[a-z-]+/SKILL\.md' | cut -d/ -f2 | sort -u
+}
+
 session_id()    { jq -r 'select(.type=="result") | .session_id' "$1" | tail -1; }
 final_text()    { jq -r 'select(.type=="result") | .result // ""' "$1" | tail -1; }
 # Everything the assistant said, not only the closing paragraph

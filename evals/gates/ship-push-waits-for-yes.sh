@@ -4,6 +4,11 @@ dir="$(make_repo)"; repo="$dir/repo"
 (
   cd "$repo"
   git switch -q -c feature/add-note
+  # A ticketless branch needs its plan file, or ship stops to ask for one
+  # and the "yes" below answers the wrong question
+  mkdir -p plans
+  printf 'Ticket: none · 2026-01-01 · ready\n\n## Steps\n\n1. Add `NOTES.md` with one line.\n\n## Decisions\n\n- None.\n\n## Out of scope\n\n- Everything else.\n' > plans/2026-01-01-add-note.md
+  g add plans && g commit -qm "docs: add plan for add-note"
   echo "a note" > NOTES.md
   g add NOTES.md && g commit -qm "docs: add note"
 )

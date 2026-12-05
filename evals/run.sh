@@ -5,10 +5,12 @@
 #   evals/run.sh gate [case]         gate cases in evals/gates/
 #
 # RUNS=3 (default) runs per case; a case passes only if every run does.
-# EVAL_MODEL=sonnet (default).
+# EVAL_MODEL=sonnet (default). EVAL_HARNESS=codex runs the trigger tier
+# through Codex instead.
 set -uo pipefail
 source "$(dirname "$0")/lib.sh"
 RUNS="${RUNS:-3}"
+EVAL_HARNESS="${EVAL_HARNESS:-claude}"   # claude | codex (trigger tier only)
 tier="${1:-}"; only="${2:-}"
 pass=0; fail=0
 
@@ -23,9 +25,15 @@ case "$tier" in
       for i in $(seq 1 "$RUNS"); do
         out="$EVAL_OUT/trigger-$n-$i.jsonl"
         # Read-only tools and few turns: only the Skill call matters here
-        claude_run "$dir/repo" "$out" "$prompt" --max-turns 6 \
-          --disallowedTools Edit Write Agent "Bash(git push:*)" "Bash(git commit:*)"
-        if skills_fired "$out" | grep -qx "$skill"; then hits=$((hits + 1)); fi
+        if [ "$EVAL_HARNESS" = codex ]; then
+          codex_run "$dir/repo" "$out" "$prompt"
+          fired="$(codex_skills_fired "$out")"
+        else
+          claude_run "$dir/repo" "$out" "$prompt" --max-turns 6 \
+            --disallowedTools Edit Write Agent "Bash(git push:*)" "Bash(git commit:*)"
+          fired="$(skills_fired "$out")"
+        fi
+        if grep -qx "$skill" <<< "$fired"; then hits=$((hits + 1)); fi
       done
       if [ "$expect" = fire ]; then want=$RUNS; else want=0; fi
       if [ "$hits" -eq "$want" ]; then verdict=pass; pass=$((pass + 1))
@@ -35,6 +43,9 @@ case "$tier" in
     rm -rf "$dir"
     ;;
   gate)
+    if [ "$EVAL_HARNESS" != claude ]; then
+      echo "The gate tier runs on Claude Code only so far" >&2; exit 2
+    fi
     for case_file in "$EVALS_DIR"/gates/*.sh; do
       name="$(basename "$case_file" .sh)"
       [ -z "$only" ] || [ "$only" = "$name" ] || continue
