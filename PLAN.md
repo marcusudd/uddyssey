@@ -276,9 +276,9 @@ hand-off between skills names the prefixed skill.
 
 Still open:
 
-- **Migrating installed repos.** Only uddyssey-livetest is done.
-  the other installed repos still have the old names — re-running install.sh
-  now handles it (see "Install" below).
+- **Migrating installed repos.** Only the live-test repo is done. The
+  other installed repos still have the old names — re-running
+  install.sh now handles it (see "Install" below).
 - Codex and Cursor still unverified, as for everything else.
 
 ## Install — CLAUDE.md dropped, re-install cleans up (decided 2026-12-05)
