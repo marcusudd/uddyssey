@@ -308,6 +308,96 @@ quiet), and in uddyssey-livetest without CLAUDE.md a child session
 named `AGENTS.md` as the source of the commit rules and
 uddyssey-greet fired by itself. Codex and Cursor unverified as before.
 
+## Evals — decided and first version built 2026-12-05
+
+Research: `research/skill-evals.md`. `evals/` in this repo only, bash +
+jq, never shipped. Fresh temp repo per run (fixture + install.sh +
+ticketless + local bare remote), headless `claude -p` on Sonnet with
+`--setting-sources project,local --strict-mcp-config` — verified to
+keep personal skills, the global CLAUDE.md and MCP servers out while
+keeping the login (an empty `CLAUDE_CONFIG_DIR` isolates too but is
+logged out). Three runs per case, all must pass.
+
+- **Trigger tier:** `cases/trigger.tsv`, 22 fire/quiet prompts. Run on
+  a description change.
+- **Gate tier:** `gates/*.sh`, outcome checked in git, push allowed so
+  the skill is what holds the gate. Four cases: ship push waits for
+  yes, ship push stops on red, check reports and never fixes, goal
+  never merges. Run when a gated skill changes.
+- **Flow tier** (model-judged): not built.
+
+First pass, one run each: all four gates green; triggers 21 of 22 —
+`uddyssey-in-loop` did not fire on "no ticket for this, let's just poke
+around…" (one run, unconfirmed).
+
+Open: the full three-run baseline; uddyssey-tickets' approval gate
+(needs a Jira stub); ship merge (needs real CI); Codex — `codex exec
+--json` exists, but the installed CLI (0.142.5) is too old for the
+configured model, and it reported shortening skill descriptions to fit
+a 2% context budget, which bears on triggering there. Rejected for
+now: `claude plugin eval` (plugins only, one prompt per case, no
+custom graders — can't check git state or answer a gate).
+
+## Feedback route — decided 2026-12-05
+
+The template ships `docs/uddyssey-feedback.md`: one line per incident
+where the setup itself got in the way (date, which part, what
+happened), proposed by the agent and added on the user's yes. The rule
+lives in `AGENTS.md` only — no skill. install.sh never overwrites an
+existing feedback file. A sweep reads that file per installed repo with
+read-only background agents; raw findings go to gitignored `notes/`,
+and only the generalised version reaches this file (the remote is
+public). Rejected: GitHub issues on this repo.
+
+## Open points — sweep of installed repos 2026-12-05
+
+First sweep, eight repos, before the feedback file existed (gotchas,
+handoffs, plans, git log on template paths). Detail and evidence in
+`notes/2026-12-05-sweep-installed-repos.md` (local). Needs grilling
+unless marked fix:
+
+- **Re-install destroys local adaptations — the most repeated pain.**
+  Four repos have edited `check.sh`, `ci.yml`, `AGENTS.md` or the
+  skills (another test runner, extra check steps, CI services, the
+  structure tree); one backs files up by hand before every install, one
+  never ran install.sh and forked the skills instead. The marker
+  cleanup added today makes this worse: it deletes an adapted
+  `check.sh` with its folder. **Don't re-install into an adapted repo
+  until this is settled.** Question: where does a project's own "green"
+  (check steps, CI services, structure) live so install can't touch it?
+  The `AGENTS.project.md` override is the one adaptation mechanism that
+  worked everywhere it was used.
+- **The stack assumption** (uv + pytest + backend/frontend) broke in
+  three repos: unittest with `uv run` banned, a static site where check
+  was overridden by hand in every plan, Windows venv paths. Same
+  question as above.
+- **fix — check's exit code isn't gated.** An agent committed on red
+  twice (`check.sh; git commit`, and `check.sh | tail`). Say it in the
+  check skill and AGENTS.md: chain with `&&`, never pipe.
+- **A red test that isn't the branch's fault** blocks the gate with no
+  sanctioned route except "push anyway", seen across three sessions.
+- **Workflow gaps:** a brand-new repo (no main, no remote) has no path
+  through ship start/goal; stacked unmerged branches leave main empty
+  and goal branching from nothing; an unattended run has no way to get
+  a plan file (rubberduck needs the user); plans queued ahead land on
+  the wrong branch; repos without Jira that aren't ticketless grew
+  their own local ticket files.
+- **fix — plan status values.** rubberduck's header says only
+  "status"; a repo invented `ready | draft | done · Merged` and keeps
+  it by hand.
+- **fix — CI:** no `timeout-minutes` (an apt step hung 10+ minutes
+  twice); check the check.sh path holds when a job sets its own
+  working directory.
+- **fix — small:** `.env.example` lines of the form `KEY=# comment`
+  become the literal value; no rule for commit/doc language; sync.sh
+  counts a folder without SKILL.md as a skill.
+- **onboard** was never run in one repo and went stale within two days
+  in another — on top of the `.git/` write finding. Worth asking
+  whether it earns its place.
+
+Worked, named unprompted in several repos: the gotcha folder, handoffs,
+check.sh shared with CI, ship's merge gates, ticketless mode.
+
 ## Open point — research skill leaks into the main session
 
 Seen live 2026-09-01: delegation worked, but the main session gathered
