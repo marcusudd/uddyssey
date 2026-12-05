@@ -43,6 +43,26 @@ command fails.
 You also need `uv` (backend) and Node 22 (frontend) on your machine — the
 same tools CI uses.
 
+### Making it fit this project
+
+The skills and `AGENTS.md` come from a template and get replaced when
+someone re-installs it. What's specific to this repo goes in files the
+install never overwrites:
+
+- **`AGENTS.project.md`** — where files go, the ticket source, any rule
+  of your own. It wins over `AGENTS.md` where they disagree.
+- **`check.project.sh`** — what "green" means here, if it isn't the
+  default (uv + ruff + mypy + pytest in `backend/`, a build in
+  `frontend/`). Another test runner, a migration before the tests, a
+  repo with a different layout: define it there. The header of
+  `.agents/skills/uddyssey-check/check.sh` shows the format.
+- **`.github/workflows/ci.yml`** — yours after the first install. A
+  database service or a system package the tests need goes here.
+
+Don't edit the skill files or `check.sh` directly. If you do, the next
+install keeps your version and puts the new one beside it as `.new` —
+safe, but then you merge by hand every time.
+
 ### Per tool
 
 | Tool | What it reads | What you do |

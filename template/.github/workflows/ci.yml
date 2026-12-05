@@ -1,10 +1,14 @@
 # Runs on every push, every branch — branch CI is the remote signal
 # ship's merge-to-main gate requires. (No PRs in this workflow.)
-# Assumes the repo layout is backend/ + frontend/ — adjust paths if yours differs.
-# A side without its pyproject.toml / package.json is skipped, not failed.
+#
+# This file is yours: the installer writes it once and never overwrites
+# it. Add the services and system packages your tests need (a database,
+# ffmpeg) here. A side without its pyproject.toml / package.json is
+# skipped, not failed.
 #
 # The checks themselves live in .agents/skills/uddyssey-check/check.sh — the same
-# script agents and humans run locally. Edit that file, not this one.
+# script agents and humans run locally. What "green" means for this
+# project is changed in check.project.sh, not here and not in check.sh.
 name: uddyssey-CI
 
 on:
@@ -13,6 +17,7 @@ on:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -24,6 +29,7 @@ jobs:
 
   frontend:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - if: hashFiles('frontend/package.json') != ''
@@ -40,6 +46,7 @@ jobs:
 
   ml:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5

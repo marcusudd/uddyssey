@@ -308,6 +308,46 @@ quiet), and in uddyssey-livetest without CLAUDE.md a child session
 named `AGENTS.md` as the source of the commit rules and
 uddyssey-greet fired by itself. Codex and Cursor unverified as before.
 
+## A project's own "green" — decided and built 2026-12-05
+
+Answer to the sweep's biggest finding (re-install destroying local
+adaptations; the uv + pytest + backend/frontend assumption). One grill
+round, eight questions:
+
+- **`check.project.sh`** in the target's root, sourced by check.sh.
+  `project_backend` / `project_frontend` / `project_ml` replace a
+  scope's default steps, `project_extra` adds steps to a full run,
+  `project_<name>` is a scope of the project's own. Install never
+  writes it. Windows venv paths, "never `uv run`", unittest, alembic —
+  all project content that goes there, not into the template.
+- **No checks at all** prints `NONE  no checks ran` and exits 0; the
+  check skill says to report that as unverified, never green. (Exit 0
+  on purpose — a brand-new repo must not be red.)
+- **Write-once files:** `.github/workflows/ci.yml`, `.env.example`,
+  `docs/uddyssey-feedback.md`. Install warns when an existing ci.yml
+  doesn't call the current check.sh path and lists `.env.example` keys
+  the target lacks. CI jobs got `timeout-minutes: 15`.
+- **The structure trees left `AGENTS.md`** for
+  `starters/AGENTS.project.md`, written into a target once. AGENTS.md
+  keeps a pointer. This amends "the installer never creates
+  AGENTS.project.md" under Decisions in force: it creates a starter,
+  never overwrites.
+- **Install record:** `.uddyssey-install` in the target (checksums,
+  committed). A template file edited locally is kept and the new
+  version written beside it as `<file>.new`; an edited old skill
+  folder isn't removed. Without a record (first run on an older
+  install) files are overwritten once and listed.
+- **The four adapted repos migrate by hand,** one at a time: their
+  check edits into `check.project.sh`, AGENTS.md edits into
+  `AGENTS.project.md`, then re-install. Not started — the maintainer's call.
+
+Small fixes from the sweep in the same round: exit-code rule in the
+check skill and AGENTS.md (`&&`, never pipe), plan status values named
+in rubberduck, sync.sh counts skills only.
+
+Verified: fresh install, clean re-run, re-run after local edits (kept
++ `.new`), old-style repo without record, and the four gate evals.
+
 ## Evals — decided and first version built 2026-12-05
 
 Research: `research/skill-evals.md`. `evals/` in this repo only, bash +
@@ -478,7 +518,8 @@ Still to check live (test-repo round):
   in the target's `AGENTS.project.md` is an explicit per-project opt-out
   for solo projects (ticketless mode, defined once in AGENTS.md). The
   project-settings file is the first real need for project-specific
-  info — the installer never creates or overwrites it.
+  info — the installer writes a starter once and never overwrites it
+  (starter added 2026-12-05).
 - **Group repo:** conventional commits (see AGENTS.md). **This repo:**
   imperative subjects, no prefixes, no AI attribution. Don't mix them up.
 - CI assumes a `backend/` + `frontend/` layout.

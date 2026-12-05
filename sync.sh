@@ -29,5 +29,5 @@ for target in template/.claude/skills template/.agents/skills; do
   done
 done
 
-count=$(find skills -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
+count=$(find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
 echo "Synced $count skill(s) to template/.claude/skills and template/.agents/skills"

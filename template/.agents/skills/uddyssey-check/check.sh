@@ -7,15 +7,24 @@
 #
 # Runs every step even when an earlier one fails, prints a PASS/FAIL summary
 # at the end, and exits non-zero if anything failed. Never installs anything.
+#
+# Don't edit this file in an installed repo — a re-install replaces it. A
+# project changes what "green" means in check.project.sh in the repo root,
+# which this script sources. That file may define:
+#
+#   project_backend / project_frontend / project_ml
+#       replaces that scope's default steps
+#   project_extra
+#       steps added to a full run (migrations, a linter of your own)
+#   project_<name>
+#       a scope of your own: check.sh <name>, and part of a full run
+#
+# Each is a shell function that calls run_step <name> <dir> <command...>.
 set -uo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 
 SCOPE="${1:-all}"
-case "$SCOPE" in
-  backend|frontend|ml|all) ;;
-  *) echo "Usage: check.sh [backend|frontend|ml]" >&2; exit 2 ;;
-esac
 
 names=()
 results=()
@@ -41,8 +50,21 @@ fail_step() { # fail_step <name> <message>
   results+=(FAIL)
 }
 
+if [ -f check.project.sh ]; then
+  # shellcheck source=/dev/null
+  source ./check.project.sh
+fi
+has() { declare -F "$1" > /dev/null; }
+
+case "$SCOPE" in
+  backend|frontend|ml|all) ;;
+  *) has "project_$SCOPE" || { echo "Usage: check.sh [backend|frontend|ml]" >&2; exit 2; } ;;
+esac
+
 if [ "$SCOPE" = "backend" ] || [ "$SCOPE" = "all" ]; then
-  if [ -f backend/pyproject.toml ]; then
+  if has project_backend; then
+    project_backend
+  elif [ -f backend/pyproject.toml ]; then
     run_step "ruff check"  backend uv run ruff check .
     run_step "ruff format" backend uv run ruff format --check .
     run_step "mypy"        backend uv run --with mypy mypy --disallow-untyped-defs .
@@ -57,7 +79,9 @@ if [ "$SCOPE" = "backend" ] || [ "$SCOPE" = "all" ]; then
 fi
 
 if [ "$SCOPE" = "frontend" ] || [ "$SCOPE" = "all" ]; then
-  if [ ! -f frontend/package.json ]; then
+  if has project_frontend; then
+    project_frontend
+  elif [ ! -f frontend/package.json ]; then
     if [ "$SCOPE" = "frontend" ]; then
       fail_step "frontend" "frontend/package.json not found — this repo has no frontend/ project to check yet"
     else
@@ -75,7 +99,9 @@ if [ "$SCOPE" = "frontend" ] || [ "$SCOPE" = "all" ]; then
 fi
 
 if [ "$SCOPE" = "ml" ] || [ "$SCOPE" = "all" ]; then
-  if [ -f ml/pyproject.toml ]; then
+  if has project_ml; then
+    project_ml
+  elif [ -f ml/pyproject.toml ]; then
     run_step "ml ruff check"  ml uv run ruff check .
     run_step "ml ruff format" ml uv run ruff format --check .
     run_step "ml mypy"        ml uv run --with mypy mypy --disallow-untyped-defs .
@@ -85,8 +111,24 @@ if [ "$SCOPE" = "ml" ] || [ "$SCOPE" = "all" ]; then
   fi
 fi
 
+# The project's own scopes and extra steps
+for fn in $(declare -F | awk '{print $3}' | grep '^project_' || true); do
+  name="${fn#project_}"
+  case "$name" in backend|frontend|ml) continue ;; esac
+  if [ "$name" = extra ]; then
+    [ "$SCOPE" = all ] && project_extra
+  elif [ "$SCOPE" = all ] || [ "$SCOPE" = "$name" ]; then
+    "$fn"
+  fi
+done
+
 echo ""
 echo "=== summary ==="
+if [ "${#names[@]}" -eq 0 ]; then
+  # Nothing failed, but nothing was proven either — don't call this green
+  echo "NONE  no checks ran — nothing here says the repo works"
+  exit 0
+fi
 status=0
 for i in "${!names[@]}"; do
   printf '%s  %s\n' "${results[$i]}" "${names[$i]}"

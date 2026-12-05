@@ -19,9 +19,10 @@ them, the repo's copy governs — read it from that path instead.
 ## Project settings
 
 Project-specific rules and settings live in `AGENTS.project.md` in the
-repo root — read it right after this file. The installer never creates
-or overwrites it, so what's written there survives a reinstall. Where
-it conflicts with this file, it wins for this project.
+repo root — read it right after this file. The installer writes a
+starter once and never touches it again, so what's written there
+survives a reinstall. Where it conflicts with this file, it wins for
+this project.
 
 One setting the skills read from it:
 
@@ -62,7 +63,9 @@ the ticket:
 4. Work the plan. Agents commit to the branch automatically after each
    green check (`/uddyssey-check` if you use an agent, otherwise
    `bash .agents/skills/uddyssey-check/check.sh` — CI runs the same script on
-   every branch push). Pushes to the branch are proposed — when a plan
+   every branch push). The script's exit code decides: chain the commit
+   with `&&` or read the summary first, never `check.sh; git commit`
+   and never pipe the script. Pushes to the branch are proposed — when a plan
    step or the plan is done — and always check-gated.
 5. Merging to main happens only through the uddyssey-ship skill's merge mode,
    only when you explicitly ask for it, and only through its gate:
@@ -121,51 +124,10 @@ project detail out of it.
 
 ## Project structure
 
-The repo is `backend/` + `frontend/`. New files go where the trees below
-say — when you're unsure where something belongs, this section decides,
-not taste.
-
-Backend (FastAPI):
-
-```
-backend/
-├── alembic.ini
-├── alembic/versions/    # migrations — never edit applied ones
-├── app/
-│   ├── main.py          # creates the app, include_router
-│   ├── api/
-│   │   ├── deps.py      # shared dependencies (get_db, current user)
-│   │   └── routes/      # one file per resource: users.py, auth.py
-│   ├── core/            # config.py (pydantic-settings), db.py (engine +
-│   │                    # sessionmaker), security.py
-│   ├── models/          # SQLAlchemy models, one file per resource
-│   ├── schemas/         # Pydantic request/response, one file per resource
-│   └── services/        # business logic — never imports fastapi
-└── tests/               # mirrors app/: tests/services/test_auth.py
-```
-
-Import direction: `api/routes → services → models + core/db`, never the
-other way. Schemas may be imported by both routes and services.
-
-Frontend (React + Vite):
-
-```
-frontend/src/
-├── main.jsx             # entry
-├── App.jsx              # router + providers
-├── index.css            # Tailwind entry point
-├── api/                 # client.js + one file per resource (users.js)
-├── components/          # shared components (UserCard.jsx)
-├── hooks/               # useAuth.js
-├── pages/               # one file per route (LoginPage.jsx)
-├── utils/               # helpers (formatDate.js)
-└── assets/
-```
-
-Folders are by type, not by feature. When one view grows past ~5 related
-files, move it to `src/features/<name>/{api,components,hooks}` — and from
-that day on: no imports between features. No barrel files (index.js that
-only re-exports).
+Where files go is this project's call, not the template's: the trees
+are in `AGENTS.project.md` under "Project structure". When you're unsure
+where something belongs, that section decides, not taste. If it's
+missing, ask before inventing a layout.
 
 ## Code style
 

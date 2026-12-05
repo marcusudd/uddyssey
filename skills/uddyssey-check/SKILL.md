@@ -20,6 +20,22 @@ directory (the directory containing this SKILL.md):
 
 Run the full check unless the user asked for one side.
 
+The script's exit code is the result — zero is green, anything else is
+red. Never pipe it (`| tail` hides the exit code) and never follow it
+with `;` — a commit or push that depends on it is chained with `&&` or
+run only after you have read the summary.
+
+If the summary says `NONE  no checks ran`, nothing was verified. Report
+it that way — never as green.
+
+## What the project changes
+
+The script is the template's and a re-install replaces it. A project
+that tests differently — another runner, a migration step, a layout
+without backend/ and frontend/ — says so in `check.project.sh` in the
+repo root, which the script sources. The format is in the script's
+header. Never edit `check.sh` itself to make a check fit.
+
 Delegate the run to a subagent where the harness supports it: it runs
 the script and reports PASS/FAIL per step plus the trimmed errors, so
 the raw output stays out of the main context. Without subagents, run it

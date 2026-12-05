@@ -45,7 +45,8 @@ reconcile proposal, no uddyssey-tickets skill. Done when the file is written.
    **The plan file.** Write `plans/<YYYY-MM-DD>-<KEY>-<slug>.md` —
    exactly four parts:
 
-       <header: ticket key, date, status>
+       <header: ticket key, date, status — `draft` or `ready`;
+        uddyssey-ship's merge adds "Merged to main YYYY-MM-DD">
        ## Steps        (numbered; each checkable — uddyssey-goal works and
                         commits per step)
        ## Decisions    (the grill's outcomes, each with its reason)

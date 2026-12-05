@@ -51,6 +51,9 @@ template/      Exactly what lands in the target repo root:
   .env.example              Jira credentials for the uddyssey-tickets skill
   .gitignore                merged into the target's own on install
   .pre-commit-config.yaml   local ruff hooks
+starters/      Written into the target once, never overwritten:
+               AGENTS.project.md (project structure, ticket source)
+evals/         Trigger and gate evals for the skills — see evals/README.md
 sync.sh        skills/ → the two generated skill folders
 install.sh     template/ → a target repo
 ```
@@ -75,17 +78,28 @@ tool's built-in skills. The install still warns if a skill on your machine
 has the exact same name as one of this repo's — a same-named skill can
 shadow ours completely. Rename or remove your copy.
 
-Running it again later is how a repo gets a newer version of the template.
-It removes the skill folders an earlier install generated (so renamed or
-dropped skills don't linger) and a `CLAUDE.md` that only says `@AGENTS.md`
-— Claude Code reads `AGENTS.md` directly since v2.1.277, and only while no
-`CLAUDE.md` exists. Your own skills and your own `CLAUDE.md` are left alone.
+### Updating, and what stays yours
+
+Running it again is how a repo gets a newer version of the template. It
+won't run over what the team has made its own:
+
+| File | What install does |
+|---|---|
+| Skills, `AGENTS.md`, `GUIDE.md` | Updated. If you edited one, yours is kept and the new version lands next to it as `<file>.new`. |
+| `AGENTS.project.md` | A starter the first time (project structure, ticket source). Never touched again. |
+| `check.project.sh` | Never written. Create it to change what "green" means here — another test runner, a migration step, a layout that isn't backend/ + frontend/. The format is in the header of `check.sh`. |
+| `.github/workflows/ci.yml`, `.env.example` | Written once. Add your database or system packages to the CI file freely. |
+| `docs/uddyssey-feedback.md` | Written once, then yours. |
+| `.gitignore` | Merged. |
+| Old skill folders, a `CLAUDE.md` that only says `@AGENTS.md` | Removed. Claude Code reads `AGENTS.md` directly since v2.1.277, and only while no `CLAUDE.md` exists. |
+
+Install knows what you edited from `.uddyssey-install`, a list of
+checksums it writes into the target — commit it. A repo installed before
+that file existed gets one overwrite without the safety net, and install
+lists the files so you can check `git diff`.
 
 Optional per machine: `uv tool install pre-commit`, then `pre-commit install`
 in the target repo.
-
-> CI assumes a `backend/` + `frontend/` layout — paths are at the top of
-> `template/.github/workflows/ci.yml` if yours differs.
 
 ## The voyage, step by step 🧭
 
