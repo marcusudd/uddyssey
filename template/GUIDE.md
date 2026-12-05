@@ -14,11 +14,16 @@ how-to.
 
 ### Once per project, by one person
 
-The template is already installed if you can see this file. What still has
-to be switched on by hand:
+The template is already installed if you can see this file. One thing
+is left:
 
-- **The Jira–GitHub integration**, at the org level. Without it, branch
-  names don't link commits to tickets.
+- **Ask your agent to run `uddyssey-setup`.** It asks five questions —
+  where tickets live (Jira, GitHub issues, or markdown files in
+  `tickets/`), how the repo is laid out, what proves it works, which
+  language you write in, and the commit style — writes the answers to
+  `AGENTS.project.md`, and checks that they work. Commit the result.
+- **Jira only:** switch on the Jira–GitHub integration at the org
+  level. Without it, branch names don't link commits to tickets.
 
 There are no PRs and no branch protection in this workflow — main is
 guarded by the uddyssey-ship skill's merge gate instead (see the workflow below).
@@ -28,12 +33,15 @@ guarded by the uddyssey-ship skill's merge gate instead (see the workflow below)
 Four steps. The first two take a minute; skip them and your first ticket
 command fails.
 
-1. **Jira credentials.** `cp .env.example .env`, then fill in the four
-   values. The token comes from
+1. **Jira credentials** — skip this if the project's tickets are
+   GitHub issues or local files. `cp .env.example .env`, then fill in
+   the four values. The token comes from
    <https://id.atlassian.com/manage-profile/security/api-tokens>.
    `.env` is gitignored — never commit it.
 2. **GitHub CLI.** `gh auth login`. Ship's merge mode uses it to
-   verify the branch's CI run is green before anything reaches main.
+   verify the branch's CI run is green before anything reaches main,
+   and it is how tickets are read and created when they are GitHub
+   issues.
 3. **Ask your agent to run `uddyssey-onboard`.** It scans the codebase and writes a
    short "what's actually built" brief. The brief is stored inside your
    local `.git/` folder, so it is *not* shared — everyone runs this once.
@@ -207,6 +215,7 @@ also where project-specific rules go — the installer never touches it.
 |---|---|
 | `uddyssey-research` | Answers a question the code can't — how a library behaves, what an API supports — and saves the answer in `research/`. |
 | `uddyssey-explain` | Takes the agent's last answer and explains it more simply, one step at a time, until it lands. Cursor users: Option+Enter pins it for the whole chat instead of one message. |
+| `uddyssey-setup` | Asks where tickets live, how the repo is laid out and what proves it works, writes it to `AGENTS.project.md` and verifies it. Run once per project. |
 | `uddyssey-onboard` | Scans the codebase and writes the short "what's built" brief that `uddyssey-greet` reads. Run once after cloning. |
 | `uddyssey-ticket-platform` | Not a skill you invoke. It's the reference sheet of Jira calls the other skills use. |
 

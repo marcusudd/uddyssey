@@ -26,7 +26,9 @@ with `;` — a commit or push that depends on it is chained with `&&` or
 run only after you have read the summary.
 
 If the summary says `NONE  no checks ran`, nothing was verified. Report
-it that way — never as green.
+it that way — never as green. It is not red either: a gate or a commit
+that depends on the check may go ahead, and says "nothing was verified"
+where it would have said "green".
 
 ## What the project changes
 

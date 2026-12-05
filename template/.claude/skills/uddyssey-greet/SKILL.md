@@ -26,5 +26,7 @@ on?".
   "missing" or "not found". Never run it on your own.
 - The brief's sha is behind HEAD → mention how far and offer uddyssey-onboard.
 - No handoff → fresh start; say so.
+- `AGENTS.project.md` is missing or has no `Setup: done` line → the
+  project hasn't been set up; offer uddyssey-setup in one line.
 - Missing input is reported, never reconstructed — no exploring the
   codebase to fill gaps.

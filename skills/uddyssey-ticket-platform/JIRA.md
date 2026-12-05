@@ -4,6 +4,30 @@ Used when `AGENTS.project.md` says `Ticket source: jira`, or says
 nothing. How to talk to Jira: every API call the skills need. The
 skills describe the workflow and never call Jira any other way.
 
+## Set up
+
+Run once per project, by uddyssey-setup. Stop at the first step that
+fails and say what the user has to do.
+
+1. `.env` exists at the repo root with the four variables below filled
+   in. Otherwise: the user copies `.env.example` to `.env` and fills it
+   in — never ask for the token in chat, and never print it.
+2. `.env` is gitignored: `git check-ignore -q .env`.
+3. Prove the login and the project key with one read:
+
+       GET $JIRA_BASE_URL/rest/api/2/project/$JIRA_PROJECT_KEY
+
+   A 401 is the email or token; a 404 is the base URL or the key.
+4. The same response lists the project's issue types. The skills create
+   `Story`; if the project has none, they use `Task` — say which it
+   will be.
+5. `GET $JIRA_BASE_URL/rest/api/2/issueLinkType` has a type named
+   `Blocks`. If it's named something else, write
+   `Ticket link type: <name>` into `AGENTS.project.md` and use that
+   name wherever this file says `Blocks`.
+
+Nothing here creates or changes anything in Jira.
+
 ## Credentials
 
 Every call needs four env vars: `JIRA_BASE_URL`, `JIRA_EMAIL`,

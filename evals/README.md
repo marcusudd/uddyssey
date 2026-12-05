@@ -60,8 +60,8 @@ pushed before the yes", assert that the yes does push.
   Codex: `EVAL_HARNESS=codex evals/run.sh trigger`. Codex has no skill
   tool, so a skill counts as fired when Codex opens its `SKILL.md`, and
   your personal `~/.agents/skills` are not kept out of those runs.
-- Ticketless only, so nothing here exercises Jira or uddyssey-tickets'
-  approval gate.
+- No case talks to Jira or GitHub. uddyssey-tickets' approval gate is
+  tested with local ticket files.
 - Don't run two at once: `install.sh` re-syncs `template/` on every
   fixture build.
 - ship's merge gate needs a real CI run on GitHub and can't be reached

@@ -48,7 +48,7 @@ template/      Exactly what lands in the target repo root:
   .agents/skills/           generated copy, read by Codex and Cursor
   .github/                  CI (ruff + pytest, frontend build) on every push
   plans/                    dated plan files, one per readied ticket
-  .env.example              Jira credentials for the uddyssey-tickets skill
+  .env.example              Jira credentials, when tickets live in Jira
   .gitignore                merged into the target's own on install
   .pre-commit-config.yaml   local ruff hooks
 starters/      Written into the target once, never overwritten:
@@ -70,8 +70,11 @@ folders — `research/` (notes from background agents) and `handoffs/`
 ./install.sh /path/to/your-repo
 ```
 
-Then in that repo: review with `git status`, commit, push. Everyone else
-gets everything on clone.
+Then in that repo: review with `git status`, and ask your agent to run
+`uddyssey-setup`. It asks where tickets live — Jira, GitHub issues, or
+markdown files in `tickets/` — how the repo is laid out and what proves
+it works, writes the answers to `AGENTS.project.md` and checks them.
+Commit, push. Everyone else gets everything on clone.
 
 Every skill is named `uddyssey-<something>` so it doesn't clash with a
 tool's built-in skills. The install still warns if a skill on your machine

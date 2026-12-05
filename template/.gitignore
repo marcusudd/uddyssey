@@ -4,6 +4,9 @@
 # Personal agent state (handoff skill)
 handoffs/
 
+# Research notes (research skill) — working material, stays local
+research/
+
 # Python
 __pycache__/
 .venv/

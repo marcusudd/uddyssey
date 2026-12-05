@@ -4,12 +4,15 @@ This project's own rules. Read right after `AGENTS.md`; where the two
 disagree, this file wins. The installer wrote this starter once and
 never overwrites it — edit freely.
 
-Ticket source: jira
+Ask your agent to run the uddyssey-setup skill: it asks five questions,
+fills in the lines below and checks that they work.
 
-The other values: `Ticket source: local` keeps tickets as markdown
-files in `tickets/` (add `Ticket prefix: ABC` to choose the key prefix,
-default `T`), and `Ticket source: none` drops tickets altogether — a
-plan file is the unit of work (ticketless mode, see `AGENTS.md`).
+Ticket source: jira
+Setup: not run
+
+Ticket sources: `jira` (the default), `github` (issues in this repo),
+`local` (markdown files in `tickets/`), and `none` — no tickets at all,
+a plan file is the unit of work (ticketless mode, see `AGENTS.md`).
 
 ## Project structure
 

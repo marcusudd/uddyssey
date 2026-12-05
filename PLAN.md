@@ -335,8 +335,55 @@ in `AGENTS.project.md`. One grill round, nine questions.
   `T-1` file after, committed on main with only `tickets/`, not pushed.
   Green on one run.
 
-Next, not built: GitHub Issues as a fourth source and a setup
-questionnaire (2026-12-05) — needs its own grill round.
+## Setup questionnaire and GitHub Issues — decided and built 2026-12-05
+
+One grill round, ten questions. Research:
+`research/github-issues-and-projects-cli.md`.
+
+- **`uddyssey-setup`** — a new skill, run by the agent after install.
+  install.sh stays non-interactive and points at it; uddyssey-greet
+  offers it while `AGENTS.project.md` has no `Setup: done` line. Five
+  questions: ticket source, layout, what proves it works, language,
+  commit style. Shows what it will write, waits for a yes, writes only
+  to `AGENTS.project.md` (plus `check.project.sh` for a non-default
+  layout), then verifies: the source's "Set up" steps and a check run.
+  Never commits, never generates application code.
+- **Offered sources: `jira`, `github`, `local`.** `none` (ticketless)
+  stays a supported mode for solo work but is not offered in the
+  questionnaire — one "no platform" answer is enough for a newcomer.
+- **Privacy:** answers live in the target's `AGENTS.project.md` only,
+  secrets in `.env` only. Setup records what the user answered — a
+  board by title, no account names, emails or URLs. Nothing flows back
+  to this repo.
+- **`Ticket source: github`** — `GITHUB.md`: issues through `gh`
+  (needs 2.94.0+ for native blocked-by), key = issue number, branch
+  `feature/12-slug`. Optional `Ticket board: <title>` adds new issues
+  to a project board; no skill moves a card. No PRs, so ship's merge
+  writes `(closes #N)` into the merge message, then checks the issue's
+  state after the push and closes it by hand if still open.
+- Every platform reference has a read-only **Set up** section. Jira's
+  confirms the issue type and the `Blocks` link type name (open since
+  August) and records a different name as `Ticket link type:`.
+- New settings in `AGENTS.project.md`: `Language:`, `Commit style:
+  imperative`, `Setup:`, `Check: nothing to check yet`.
+- `research/` is gitignored in targets.
+
+Found by the evals while building this, both fixed:
+
+- The feedback rule made a gate's "yes" ambiguous — goal ended its
+  stop message with a feedback proposal and the yes was taken for
+  that. AGENTS.md now forbids raising feedback in a gate message.
+- `NONE  no checks ran` was undefined for gates. It is not red: a gate
+  may go ahead and says "nothing was verified".
+
+Evals: `gates/setup-waits-for-yes.sh` and three setup trigger cases,
+green on one run; all six gates green on one run after the fixes.
+
+**Not verified live:** nothing in `GITHUB.md` has been run against a
+real repository — the commands are from the docs and `gh --help`
+(2.106.1). In particular whether `closes #N` in a locally made merge
+commit closes the issue; the close-if-still-open step covers either
+outcome. Jira's Set up steps are equally untested (no `.env`).
 
 ## A project's own "green" — decided and built 2026-12-05
 

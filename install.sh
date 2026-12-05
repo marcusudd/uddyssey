@@ -257,3 +257,7 @@ fi
 echo ""
 echo "Next: review with 'git status' in the target repo, then commit"
 echo "(.uddyssey-install included)."
+if ! grep -q '^Setup: done' "$TARGET/AGENTS.project.md" 2>/dev/null; then
+  echo "Then ask your agent to run uddyssey-setup — five questions about"
+  echo "tickets, layout and the check."
+fi

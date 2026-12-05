@@ -23,3 +23,6 @@ uddyssey-goal	quiet	what is the goal of this repo?
 uddyssey-ship	fire	push this branch
 uddyssey-ship	quiet	show me the last three commits
 uddyssey-tickets	quiet	how many plan files are there?
+uddyssey-setup	fire	I just installed the template here, set the project up
+uddyssey-setup	fire	we want to move our tickets from Jira to GitHub issues in this repo
+uddyssey-setup	quiet	what does AGENTS.project.md say about tickets?

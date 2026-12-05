@@ -4,6 +4,15 @@ Used when `AGENTS.project.md` says `Ticket source: local`. Tickets are
 markdown files in `tickets/` at the repo root, committed like any other
 file. No account, no network, no credentials.
 
+## Set up
+
+Run once per project, by uddyssey-setup.
+
+1. Ask for a key prefix — two to five capital letters, usually short
+   for the project's name. Write `Ticket prefix: <PREFIX>` into
+   `AGENTS.project.md`; without the line the prefix is `T`.
+2. Create `tickets/` with a `.gitkeep` so the folder exists in git.
+
 ## Credentials
 
 None.

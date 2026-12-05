@@ -24,14 +24,22 @@ starter once and never touches it again, so what's written there
 survives a reinstall. Where it conflicts with this file, it wins for
 this project.
 
-One setting the skills read from it:
+The uddyssey-setup skill fills it in with a short questionnaire and
+checks that the answers work — run it once after the template is
+installed. What the skills read from it:
 
 - `Ticket source: jira` — the default, also when the file or the line
   is missing.
+- `Ticket source: github` — tickets are issues in this repo's GitHub
+  repository, keyed by issue number. `Ticket board: <title>` puts new
+  issues on that project board.
 - `Ticket source: local` — tickets are markdown files in `tickets/`,
   named `<KEY>-<slug>.md`. Same workflow as Jira, no account needed.
   `Ticket prefix: ABC` sets the key prefix (default `T`).
 - `Ticket source: none` — ticketless mode, below.
+- `Language:` — the language for commit messages and docs.
+- `Commit style: imperative` — plain imperative subjects with no
+  `type:` prefix, instead of the conventional commits under Commits.
 
 ## Ticketless mode
 
@@ -49,8 +57,9 @@ the ticket:
 
 ## Workflow: ticket → plan → branch → main
 
-1. Every change starts with a ticket in the backlog — a Jira issue, or
-   a file in `tickets/` when the ticket source is `local` (agents: the
+1. Every change starts with a ticket in the backlog — a Jira issue, a
+   GitHub issue or a file in `tickets/`, whichever the ticket source
+   says (agents: the
    uddyssey-tickets skill drafts and creates them; Jira needs
    credentials, see `.env.example`).
 2. Ticket not fully thought through? Optional: run uddyssey-rubberduck first — the
@@ -128,6 +137,10 @@ misfires, you work around it, you edit it locally, or it lacks something
 the work needed — propose one line for `docs/uddyssey-feedback.md` and
 add it once the user says yes: date, which part, what happened. Keep
 project detail out of it.
+
+Never raise it in the same message as a gate question (a push, a merge,
+creating tickets) — a "yes" must have one meaning. Bring it up once the
+gate is settled, or at the handoff.
 
 ## Project structure
 

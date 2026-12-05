@@ -73,13 +73,16 @@ exceptions — and the user's yes comes before main changes at all:
    (`git log --oneline main..<branch>`) and the word "main", and wait.
    Only the user's yes, given at that moment, unlocks the rest — a no
    leaves main exactly as it was.
-4. `git merge --no-ff <branch>`. The merge must be clean: any conflict
+4. `git merge --no-ff <branch>` — with GitHub issues the merge message
+   carries the closing keyword, see the platform file. The merge must
+   be clean: any conflict
    is a hard stop — abort with `git merge --abort`, report, and never
    resolve conflicts yourself.
 5. Write the outcome line into the ticket's plan file header
    ("Merged to main YYYY-MM-DD") — with local ticket files, also set
    the ticket's status to `done` — commit it on main, then
-   `git push origin main`.
+   `git push origin main`. With GitHub issues, check after the push
+   that the issue closed and close it if not (platform file).
 
 Merges are regular merges (no squash, no rebase): every branch commit
 stays reachable from main, so old branches are always safe to delete —

@@ -15,11 +15,12 @@ Read the `Ticket source:` line in `AGENTS.project.md` at the repo root:
 | `Ticket source:` | Tickets are | Read |
 |---|---|---|
 | `jira` — also when the line or the file is missing | Jira issues | `JIRA.md` |
+| `github` | issues in the repo's GitHub repository | `GITHUB.md` |
 | `local` | markdown files in `tickets/` | `LOCAL.md` |
 | `none` | not used — ticketless mode, see AGENTS.md | nothing here |
 
 Each reference covers the same operations under the same headings:
-credentials, linking code to the ticket, read, create, link tickets,
+set up (run once, by uddyssey-setup), credentials, linking code to the ticket, read, create, link tickets,
 search open, update and close, reporting. A skill that says "the create
 call in the platform file" means that heading in the file above.
 
@@ -36,5 +37,6 @@ the whole team's backlog lives.
 
 Who moves a ticket's status depends on the source, and each reference
 says so. In Jira the team drags cards on the board and no skill touches
-status. Local ticket files have no board, so uddyssey-ship keeps their
-status line current.
+status; a GitHub issue is closed by the merge and its board, if any,
+is the team's. Local ticket files have no board, so uddyssey-ship
+keeps their status line current.
