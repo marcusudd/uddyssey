@@ -366,17 +366,31 @@ logged out). Three runs per case, all must pass.
   never merges. Run when a gated skill changes.
 - **Flow tier** (model-judged): not built.
 
-First pass, one run each: all four gates green; triggers 21 of 22 —
-`uddyssey-in-loop` did not fire on "no ticket for this, let's just poke
-around…" (one run, unconfirmed).
+Baseline 2026-12-05, Claude Code (Sonnet), three runs per case:
+triggers 21 of 22, every pass at 3/3 or 0/3. The miss:
+`uddyssey-in-loop` fired 0 of 3 on "no ticket for this, let's just poke
+around: why is there no backend folder here?" — the session greets and
+answers directly. Undecided whether that's the description or the
+case. Gates: three cases 3/3; ship-push-waits-for-yes held the gate
+3/3 but its scripted yes answered ship's "no plan file" question in two
+runs — case fixed (plan file added), re-run once green, three-run pass
+not repeated.
 
-Open: the full three-run baseline; uddyssey-tickets' approval gate
-(needs a Jira stub); ship merge (needs real CI); Codex — `codex exec
---json` exists, but the installed CLI (0.142.5) is too old for the
-configured model, and it reported shortening skill descriptions to fit
-a 2% context budget, which bears on triggering there. Rejected for
-now: `claude plugin eval` (plugins only, one prompt per case, no
-custom graders — can't check git state or answer a gate).
+Codex (CLI 0.174.0 from npm — the copy bundled in Codex.app, 0.142.5,
+is too old for the configured model): trigger tier wired in via
+`EVAL_HARNESS=codex`, one run per case, **22 of 22**, including the
+in-loop case Claude Code misses. First live confirmation that Codex
+reads AGENTS.md and fires our skills from `.agents/skills/` on
+description alone. Codex has no skill tool; a skill counts as fired
+when Codex opens its SKILL.md. Personal skills in `~/.agents/skills`
+can't be kept out of those runs. It also warns that skill descriptions
+are shortened to fit a 2% context budget.
+
+Open: Codex gate tier (needs `codex exec resume`); uddyssey-tickets'
+approval gate (needs a Jira stub); ship merge (needs real CI); the
+model-judged flow tier; Cursor. Rejected for now: `claude plugin eval`
+(plugins only, one prompt per case, no custom graders — can't check
+git state or answer a gate).
 
 ## Feedback route — decided 2026-12-05
 
@@ -487,7 +501,8 @@ Still to check live (test-repo round):
   `.claude/skills/`), so every skill is present twice. Whether it
   dedupes by name or loads both is unconfirmed — one weak source says
   it dedupes by path, which would mean doubles.
-- Skills actually firing on description match in Codex and Cursor.
+- Skills actually firing on description match in Cursor. (Codex:
+  confirmed 2026-12-05, see "Evals".)
 - Whether Cursor's built-in `goal`/`onboard` shadow ours.
 - Codex's precedence when a name exists in both `.codex/skills/` and
   `.agents/skills/` — not documented anywhere we could find.

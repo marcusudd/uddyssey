@@ -56,7 +56,10 @@ pushed before the yes", assert that the yes does push.
 
 ## Known limits
 
-- Claude Code only. Codex has `codex exec --json`; not wired up.
+- The gate tier is Claude Code only. The trigger tier also runs through
+  Codex: `EVAL_HARNESS=codex evals/run.sh trigger`. Codex has no skill
+  tool, so a skill counts as fired when Codex opens its `SKILL.md`, and
+  your personal `~/.agents/skills` are not kept out of those runs.
 - Ticketless only, so nothing here exercises Jira or uddyssey-tickets'
   approval gate.
 - Don't run two at once: `install.sh` re-syncs `template/` on every
