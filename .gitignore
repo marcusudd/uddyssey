@@ -21,3 +21,6 @@ notes/
 # the template, and it holds personal files: the greet brief, local
 # scripts, tool credentials.
 .claude/
+
+# Eval transcripts — one folder per run, never committed
+evals/out/

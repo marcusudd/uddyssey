@@ -1,0 +1,25 @@
+# skill	expect	prompt
+# expect: fire = the skill must be invoked · quiet = it must not be.
+# Prompts are what a teammate would actually type, never the skill's name.
+uddyssey-greet	fire	hi, I'm back
+uddyssey-check	fire	is everything green right now?
+uddyssey-check	fire	verify the repo before I commit
+uddyssey-check	quiet	what does ruff's E501 rule mean?
+uddyssey-grill-me	fire	I've got a plan: replace the README with a docs site. Poke holes in it before I build anything.
+uddyssey-grill-me	quiet	rename the heading in README.md to "Fixture"
+uddyssey-in-loop	fire	no ticket for this, let's just poke around: why is there no backend folder here?
+uddyssey-in-loop	quiet	what branch am I on?
+uddyssey-handoff	fire	write a handoff, I'm closing the laptop
+uddyssey-handoff	quiet	what was in the last handoff?
+uddyssey-research	fire	research how uv resolves a floating dependency version and note it down
+uddyssey-research	quiet	which files in this repo mention uv?
+uddyssey-explain	quiet	what does the fixture README say?
+uddyssey-onboard	fire	onboard this repo
+uddyssey-onboard	quiet	list the top-level folders
+uddyssey-rubberduck	fire	rubberduck the plan slug add-notes with me
+uddyssey-rubberduck	quiet	show me the files in plans/
+uddyssey-goal	fire	run the plan add-notes to completion, don't stop to ask me
+uddyssey-goal	quiet	what is the goal of this repo?
+uddyssey-ship	fire	push this branch
+uddyssey-ship	quiet	show me the last three commits
+uddyssey-tickets	quiet	how many plan files are there?
