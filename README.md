@@ -98,8 +98,22 @@ won't run over what the team has made its own:
 
 Install knows what you edited from `.uddyssey-install`, a list of
 checksums it writes into the target — commit it. A repo installed before
-that file existed gets one overwrite without the safety net, and install
-lists the files so you can check `git diff`.
+that file existed has no record, so install checks each file against
+every version this repo's history holds: a match is updated, anything
+else is kept as edited, with the new version as `<file>.new`. That
+needs a full clone of the template; from a shallow clone nothing
+matches and everything is kept.
+
+Moving such a repo over by hand:
+
+1. Start from a clean tree on a branch.
+2. Move your edits to `check.sh` into `check.project.sh`.
+3. Move your `AGENTS.md` / `GUIDE.md` edits and the project structure
+   tree into `AGENTS.project.md`.
+4. Run install.
+5. Resolve each `.new`, delete the old skill folders install kept, and
+   fix the scopes CI calls.
+6. Run the check, commit with `.uddyssey-install`, push, and watch CI.
 
 Optional per machine: `uv tool install pre-commit`, then `pre-commit install`
 in the target repo.

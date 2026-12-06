@@ -413,7 +413,9 @@ round, eight questions:
   committed). A template file edited locally is kept and the new
   version written beside it as `<file>.new`; an edited old skill
   folder isn't removed. Without a record (first run on an older
-  install) files are overwritten once and listed.
+  install) files are overwritten once and listed. **Amended
+  2026-12-06:** without a record, git history decides — see "First
+  re-install without a record" below.
 - **The four adapted repos migrate by hand,** one at a time: their
   check edits into `check.project.sh`, AGENTS.md edits into
   `AGENTS.project.md`, then re-install. Not started — the maintainer's call.
@@ -438,6 +440,28 @@ step above that line, and uddyssey-setup names it when it writes
 an edit — `ci.yml` is the team's file. Gate case
 `ci-runs-the-full-check` runs the installed file's check lines, no
 model run.
+
+## First re-install without a record — decided and built 2026-12-06
+
+Without `.uddyssey-install`, install deleted old skill folders with an
+adapted `check.sh` in them and overwrote every differing file. The
+generated copies are committed in this repo, so every version ever
+shipped is a blob in its history — that is the record. With no
+recorded sum, a file whose `git hash-object` is a blob here is
+updated; anything else is kept and the new version written as
+`<file>.new`. An old skill folder counts as edited the same way and
+is kept and listed. A shallow clone of the template has no history,
+so everything is kept. No `--dry-run` flag (it only helps those who
+remember it), no refusal on a dirty tree, and `AGENTS.project.md`
+stays never touched.
+
+`ci.yml` stays the team's file, with one exception: when it still
+calls `skills/check/check.sh`, the old `check/` folder is gone and the
+new one exists, install rewrites the path to
+`skills/uddyssey-check/check.sh` and says so — the template broke that
+path. README has the by-hand checklist for such a repo. Gate case
+`install-legacy` installs from the last commit before the `uddyssey-`
+prefix, edits, re-installs and checks the result, no model run.
 
 ## Evals — decided and first version built 2026-12-05
 
