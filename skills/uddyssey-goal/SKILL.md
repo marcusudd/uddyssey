@@ -20,6 +20,8 @@ the latest date for the key (or slug) wins. The
 plan file is the only source uddyssey-goal reads the plan from — never the
 ticket's description. No plan file → offer uddyssey-rubberduck
 (`../uddyssey-rubberduck/SKILL.md`) and take over once the plan has landed.
+Nobody there to answer → stop with a handoff; never write the plan
+yourself.
 
 ## The loop
 
@@ -49,7 +51,8 @@ never the *what*: a step already done, a file named differently, a
 step that needs splitting — adapt, continue, note it in the final
 report. Anything that needs a new decision — a different approach than
 the plan's, work outside the ticket, a plan assumption that turns out
-wrong — stop.
+wrong — stop. A step that would change the project's intent
+(`docs/intent.md`) is a stop too.
 
 ## Stopping
 

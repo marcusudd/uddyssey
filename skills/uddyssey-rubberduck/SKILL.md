@@ -20,6 +20,18 @@ Grill as below, and Land writes only the plan file —
 `plans/<YYYY-MM-DD>-<slug>.md` with the header `Ticket: none` — no
 reconcile proposal, no uddyssey-tickets skill. Done when the file is written.
 
+## Intent
+
+Read `docs/intent.md` first when it exists — the plan is held up
+against it. The plan file's header gains one line:
+
+- `Intent: fits` — the plan stays inside it.
+- `Intent: changes it — <how>` — stop for the user's decision before
+  the plan lands. A yes goes through uddyssey-intent
+  (`../uddyssey-intent/SKILL.md`), which writes the change entry; a no
+  reshapes the plan.
+- `Intent: none recorded` — no intent file. Nothing stops.
+
 ## Phases
 
 1. **Read** — fetch the ticket (read call in
@@ -46,7 +58,8 @@ reconcile proposal, no uddyssey-tickets skill. Done when the file is written.
    exactly four parts:
 
        <header: ticket key, date, status — `draft` or `ready`;
-        uddyssey-ship's merge adds "Merged to main YYYY-MM-DD">
+        uddyssey-ship's merge adds "Merged to main YYYY-MM-DD";
+        then the Intent line>
        ## Steps        (numbered; each checkable — uddyssey-goal works and
                         commits per step)
        ## Decisions    (the grill's outcomes, each with its reason)

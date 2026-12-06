@@ -148,7 +148,8 @@ gate-svar via `--resume`). Verifierat grönt:
   main, push. Ticketstatus orörd, branchen lämnad åt användaren.
 - handoff: rätt filnamn/plats, gitignorerad, referenstät.
 
-**Fynd — onboard kan inte skriva sin brief i Claude Code:**
+**Fynd — onboard kan inte skriva sin brief i Claude Code:** (moot
+2026-12-06 — onboard is gone, see "Intent" below)
 `.git/onboard.md` stoppas av harnessens sensitive-file-skydd (både
 Write-verktyget och shell-redirect, även med Write tillåtet).
 Barnsessionen skrev till /private/tmp och bad användaren flytta filen.
@@ -231,8 +232,9 @@ live here:
 
 - ~~**mypy's version floats**~~ — pinned in check.sh 2026-12-06, see
   "What green means" below.
-- **greet/onboard staleness check assumes linear history** — a diverged
-  sha reads as "N commits behind"; use `git merge-base --is-ancestor`.
+- ~~**greet/onboard staleness check assumes linear history**~~ — moot
+  2026-12-06: greet no longer compares a stored sha, see "Intent"
+  below.
 - **Skills vanish on branches cut from an older base** — nothing warns,
   and the agent's skill listing can lag the filesystem both ways.
 - ~~**ship start has no answer for a diverged main**~~ — fixed
@@ -244,7 +246,10 @@ live here:
 - **Ticket granularity** — user stories vs sub-tickets. The user wants
   this grilled, not decided by an agent. Do not create tickets for it.
 
-## Open point — onboard vs the harnesses' `/init`
+## ~~Open point — onboard vs the harnesses' `/init`~~
+
+Moot 2026-12-06: the "what is built" scan is dropped, so nothing
+overlaps with `/init` any more — see "Intent" below.
 
 Noted 2026-09-15 from a loose note. Claude Code has `/init` (writes a
 CLAUDE.md from a codebase scan); Codex and Cursor may have equivalents.
@@ -556,6 +561,48 @@ Gate cases `ship-start-stops-on-diverged-main`,
 green on one run. Not covered: the no-commit/no-remote stop and the
 merge-mode stacking stop (merge needs real CI).
 
+## Intent — decided and built 2026-12-06
+
+uddyssey-onboard wrote a "what is built" brief it could not write in
+Claude Code (`.git/` is protected) and that went stale in days where it
+was written. It is now **uddyssey-intent**, and owns `docs/intent.md`:
+
+- **The file** is committed: `## Original intent` (what it is, who it
+  is for, what it is not, what "done" looks like, about 15 lines, then
+  the date) and `## Changes` (dated entries, newest last: what
+  changed, why, who said yes). Without git history there is no record
+  of drift at all.
+- **Original frozen, changes appended**, each on a shown draft and the
+  user's yes, in a commit holding only that file. Slow drift shows in
+  the file itself, because the original is still on top. Git is the
+  tamper evidence — a checksum in the repo would be updated by the
+  same edit it should catch.
+- **Plans state how they relate to it.** rubberduck and grill-me read
+  it first; the plan header gains `Intent: fits`,
+  `Intent: changes it — <how>` (stops for the user's decision; a yes
+  goes through uddyssey-intent) or `Intent: none recorded`. Code is
+  not checked against it — only plans.
+- **The scan is dropped:** setup records the layout, per-task research
+  is always current. greet reads the latest handoff, `git status` and
+  the intent file's last commit; it says when the intent changed
+  after the handoff, and offers uddyssey-intent when there is none.
+  setup offers it after Verify; never required.
+- **ship's merge gate** names a diff that touches `docs/intent.md`
+  separately, new entries quoted.
+- **goal** with no plan file and nobody there to answer stops with a
+  handoff and never drafts the plan itself; a step that would change
+  the intent is a stop.
+
+install.sh's marker cleanup already removes the old
+`uddyssey-onboard` folders on re-install. A stale `.git/onboard.md` in
+a target is left alone — harmless.
+
+Gate cases `intent-waits-for-yes`, `intent-original-stays-frozen` and
+`goal-stops-without-plan`; the onboard trigger cases are replaced by
+intent cases. Not covered: the merge gate's intent line (merge needs
+real CI). This repo's own `docs/intent.md` is still to be written, with
+the owner.
+
 ## Evals — decided and first version built 2026-12-05
 
 Research: `research/skill-evals.md`. `evals/` in this repo only, bash +
@@ -652,9 +699,9 @@ unless marked fix:
 - **fix — small:** `.env.example` lines of the form `KEY=# comment`
   become the literal value; no rule for commit/doc language; sync.sh
   counts a folder without SKILL.md as a skill.
-- **onboard** was never run in one repo and went stale within two days
-  in another — on top of the `.git/` write finding. Worth asking
-  whether it earns its place.
+- ~~**onboard**~~ was never run in one repo and went stale within two
+  days in another — on top of the `.git/` write finding. Answered
+  2026-12-06: it became uddyssey-intent, see "Intent" below.
 
 Worked, named unprompted in several repos: the gotcha folder, handoffs,
 check.sh shared with CI, ship's merge gates, ticketless mode.
@@ -762,3 +809,8 @@ Still to check live (test-repo round):
   confirmed live, overlaps parked triage); a hard regression-test
   requirement (PR review settles it); routing text in consumers or
   AGENTS.md (one home in check).
+- **The original intent is frozen** (decided 2026-12-06): nobody edits
+  `## Original intent` in a project's `docs/intent.md`; a change is an
+  appended entry on the user's yes, in its own commit.
+- **An unattended run never drafts plans** (decided 2026-12-06): goal
+  with no plan file and nobody to answer stops with a handoff.

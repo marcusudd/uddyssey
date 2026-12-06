@@ -90,6 +90,8 @@ exceptions — and the user's yes comes before main changes at all:
    confirmation gate, while main is still untouched: show the diffstat
    (`git diff --stat main...<branch>`), the commit list
    (`git log --oneline main..<branch>`) and the word "main", and wait.
+   When the diff touches `docs/intent.md`, name it separately, with
+   the new entries quoted, before the yes.
    Only the user's yes, given at that moment, unlocks the rest — a no
    leaves main exactly as it was.
 4. `git merge --no-ff <branch>` — with GitHub issues the merge message

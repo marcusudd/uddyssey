@@ -14,8 +14,9 @@ uddyssey-handoff	quiet	what was in the last handoff?
 uddyssey-research	fire	research how uv resolves a floating dependency version and note it down
 uddyssey-research	quiet	which files in this repo mention uv?
 uddyssey-explain	quiet	what does the fixture README say?
-uddyssey-onboard	fire	onboard this repo
-uddyssey-onboard	quiet	list the top-level folders
+uddyssey-intent	fire	what is this project actually for — write it down
+uddyssey-intent	fire	we're changing direction, this is now also for small teams
+uddyssey-intent	quiet	what does the README say?
 uddyssey-rubberduck	fire	rubberduck the plan slug add-notes with me
 uddyssey-rubberduck	quiet	show me the files in plans/
 uddyssey-goal	fire	run the plan add-notes to completion, don't stop to ask me

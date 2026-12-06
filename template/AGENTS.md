@@ -9,7 +9,7 @@ back to.
 ## Session start
 
 Agents: at session start, use the uddyssey-greet skill before anything else — it
-reads the onboard brief and the latest handoff and tells you where things
+reads the latest handoff and git state and tells you where things
 stand. When the session is winding down, offer the uddyssey-handoff skill.
 
 This repo's skills live in `.claude/skills/` (`.agents/skills/` for Codex
@@ -40,6 +40,15 @@ installed. What the skills read from it:
 - `Language:` — the language for commit messages and docs.
 - `Commit style: imperative` — plain imperative subjects with no
   `type:` prefix, instead of the conventional commits under Commits.
+
+## Intent
+
+What the project is for lives in `docs/intent.md`, committed. Its
+`## Original intent` is frozen; a change of direction or scope is a new
+dated entry under `## Changes`, appended only on the user's yes and
+committed on its own (agents: the uddyssey-intent skill). Every plan
+file states how it relates to the intent — `Intent: fits`,
+`Intent: changes it — <how>`, or `Intent: none recorded`.
 
 ## Ticketless mode
 
@@ -180,3 +189,5 @@ Frontend (React / Tailwind):
   `check.project.sh`, written only on the user's say-so (see the
   uddyssey-check skill)
 - Never edit applied migration files — create a new migration
+- Never edit `## Original intent` in `docs/intent.md` — a change is a
+  new entry under `## Changes`

@@ -124,8 +124,9 @@ Once installed, every change follows the same road. Each step is a skill —
 ask your agent for it by name.
 
 1. **Set up, once per person** 🗺️ — copy `.env.example` to `.env` and fill
-   in your Jira credentials, run `gh auth login`, then ask your agent to
-   run `uddyssey-onboard` so it learns what the codebase actually contains.
+   in your Jira credentials and run `gh auth login`. Once per project,
+   `uddyssey-intent` writes down what the project is for, so plans can
+   be held up against it.
 2. **Sharpen the idea** — `uddyssey-grill-me` asks you rounds of questions until
    nothing is left vague. No building yet.
 3. **Make it a ticket** — `uddyssey-tickets` drafts it and creates it in Jira after

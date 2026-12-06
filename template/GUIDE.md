@@ -24,6 +24,11 @@ is left:
   `AGENTS.project.md`, and checks that they work. Commit the result
   on main, add the remote and push — a remote is required: ship
   won't start a branch without a commit on main and an `origin`.
+- **Optional: ask your agent to run `uddyssey-intent`.** It asks four
+  questions — what the project is, who it is for, what it is not, what
+  "done" looks like — and writes the answers to `docs/intent.md`.
+  That original stays frozen; a later change of direction is added
+  under it, on your yes. Plans are checked against it.
 - **Jira only:** switch on the Jira–GitHub integration at the org
   level. Without it, branch names don't link commits to tickets.
 
@@ -32,7 +37,7 @@ guarded by the uddyssey-ship skill's merge gate instead (see the workflow below)
 
 ### Once per person, after you clone
 
-Four steps. The first two take a minute; skip them and your first ticket
+Three steps. The first two take a minute; skip them and your first ticket
 command fails.
 
 1. **Jira credentials** — skip this if the project's tickets are
@@ -44,10 +49,7 @@ command fails.
    verify the branch's CI run is green before anything reaches main,
    and it is how tickets are read and created when they are GitHub
    issues.
-3. **Ask your agent to run `uddyssey-onboard`.** It scans the codebase and writes a
-   short "what's actually built" brief. The brief is stored inside your
-   local `.git/` folder, so it is *not* shared — everyone runs this once.
-4. **Optional:** `uv tool install pre-commit && pre-commit install` for
+3. **Optional:** `uv tool install pre-commit && pre-commit install` for
    local lint hooks.
 
 You also need `uv` (backend) and Node 22 (frontend) on your machine — the
@@ -192,7 +194,7 @@ also where project-specific rules go — the installer never touches it.
 
 | Skill | What it does |
 |---|---|
-| `uddyssey-greet` | Reads the brief, your last handoff and git status, then tells you in a few lines where things stand. Run it first, always. |
+| `uddyssey-greet` | Reads your last handoff, git status and when the intent last changed, then tells you in a few lines where things stand. Run it first, always. |
 | `uddyssey-handoff` | Writes down exactly where you stopped, so the next session resumes without re-digging. Ask for it before you close the laptop. |
 
 **Deciding what to build**
@@ -219,7 +221,7 @@ also where project-specific rules go — the installer never touches it.
 | `uddyssey-research` | Answers a question the code can't — how a library behaves, what an API supports — and saves the answer in `research/`. |
 | `uddyssey-explain` | Takes the agent's last answer and explains it more simply, one step at a time, until it lands. Cursor users: Option+Enter pins it for the whole chat instead of one message. |
 | `uddyssey-setup` | Asks where tickets live, how the repo is laid out and what proves it works, writes it to `AGENTS.project.md` and verifies it. Run once per project. |
-| `uddyssey-onboard` | Scans the codebase and writes the short "what's built" brief that `uddyssey-greet` reads. Run once after cloning. |
+| `uddyssey-intent` | Writes down what the project is for in `docs/intent.md`, then records each later change of direction under the frozen original — always on your yes. |
 | `uddyssey-ticket-platform` | Not a skill you invoke. It's the reference sheet of Jira calls the other skills use. |
 
 ---
@@ -269,8 +271,9 @@ touching a fix. If it turns out to be bigger work, it becomes a ticket.
   Decisions, Out of scope. Written by `uddyssey-rubberduck`, worked by `uddyssey-goal`,
   closed by `uddyssey-ship merge` with a "Merged to main" line. A re-grill writes
   a new dated file; old ones stay as history.
-- **The brief** (`uddyssey-onboard`) — the short summary of what exists in the
-  codebase, kept in your local `.git/` folder.
+- **Intent** (`uddyssey-intent`) — `docs/intent.md`: what the project is
+  for, as first written, with every approved change appended below.
+  The original is never edited, so drift shows in the file itself.
 - **Handoff** — your personal end-of-session note in `handoffs/`. It is
   gitignored, so it never reaches your teammates. Anything *they* need
   belongs in Jira or the repo (the ticket, the plan file, the branch).

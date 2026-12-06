@@ -11,6 +11,17 @@ left silently assumed. Works on anything — a feature plan, an architecture
 choice, a library pick. The common chain in this repo is plan → grill →
 tickets. Offering a grill is a question; the user can decline.
 
+## Intent
+
+Read `docs/intent.md` first when it exists, and grill with it in mind.
+A plan file written from the grill gains one header line, as
+uddyssey-rubberduck's Intent section prescribes
+(`../uddyssey-rubberduck/SKILL.md`): `Intent: fits`,
+`Intent: changes it — <how>` or `Intent: none recorded`. "Changes it"
+stops for the user's decision before the plan lands; a yes goes
+through uddyssey-intent (`../uddyssey-intent/SKILL.md`), which writes
+the entry.
+
 ## The tree
 
 Map the topic as a design tree: every decision branches into the decisions

@@ -100,6 +100,10 @@ nothing is red, as it should be.
 
 Only then write the `Setup: done <date>` line.
 
+When `docs/intent.md` is missing, offer uddyssey-intent
+(`../uddyssey-intent/SKILL.md`) in one line — an offer, not a step of
+setup.
+
 ## Boundary
 
 - No application code, no scaffolding of `backend/` or `frontend/` —
