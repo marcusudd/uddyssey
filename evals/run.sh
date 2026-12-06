@@ -3,6 +3,8 @@
 #
 #   evals/run.sh trigger [skill]     should-fire / should-not-fire prompts
 #   evals/run.sh gate [case]         gate cases in evals/gates/
+#   evals/run.sh all                 gate, then trigger, then the Codex
+#                                    trigger tier once when codex is on PATH
 #
 # RUNS=3 (default) runs per case; a case passes only if every run does.
 # EVAL_MODEL=sonnet (default). EVAL_HARNESS=codex runs the trigger tier
@@ -15,6 +17,19 @@ tier="${1:-}"; only="${2:-}"
 pass=0; fail=0
 
 case "$tier" in
+  all)
+    # In sequence, never in parallel: each fixture build re-syncs template/
+    status=0
+    EVAL_HARNESS=claude EVAL_OUT="$EVAL_OUT/gate" "$0" gate || status=1
+    EVAL_HARNESS=claude EVAL_OUT="$EVAL_OUT/trigger" "$0" trigger || status=1
+    if command -v codex > /dev/null; then
+      RUNS=1 EVAL_HARNESS=codex EVAL_OUT="$EVAL_OUT/codex-trigger" \
+        "$0" trigger || status=1
+    else
+      echo "codex not on PATH — Codex trigger tier skipped"
+    fi
+    exit "$status"
+    ;;
   trigger)
     dir="$(make_repo)"
     n=0
@@ -62,7 +77,7 @@ case "$tier" in
     done
     ;;
   *)
-    echo "Usage: evals/run.sh trigger [skill] | gate [case]" >&2; exit 2 ;;
+    echo "Usage: evals/run.sh trigger [skill] | gate [case] | all" >&2; exit 2 ;;
 esac
 
 echo ""

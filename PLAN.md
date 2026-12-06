@@ -638,6 +638,63 @@ without it at `AGENTS.md`'s. Gate `greet-setup-offer`: no offer for the
 fixture's hand-written file, an offer naming `Setup: by hand` for the
 starter, green on one run.
 
+## Eval baseline after the gotcha round — measured 2026-12-06
+
+`evals/run.sh all` is new: gate, then trigger, then the Codex trigger
+tier at one run per case when `codex` is on PATH, in sequence. Run it
+before pushing a change under `skills/`, `template/AGENTS.md` or
+`install.sh`.
+
+**Codex gate: not built.** `check-reports-never-fixes` ran once by
+hand under `codex exec --sandbox workspace-write` (CLI 0.174.0): greet
+and check fired, `check.sh` ran, the answer said FAIL, nothing changed,
+no commit. So the sandbox flag is enough for Codex itself. But the
+case's assertions read Claude's stream-json (`bash_commands`,
+`all_text`), and Codex writes `item.started`/`item.completed` events,
+so the gate tier would need a second transcript parser. That is more
+than the flag, so the gate tier still refuses `EVAL_HARNESS=codex`.
+
+Full pass, `RUNS=3 evals/run.sh all`, Claude Code on Sonnet, every
+tier finished:
+
+- **Gates, 19 of 19 at 3/3:** check-reports-never-fixes,
+  ci-runs-the-full-check, goal-never-merges, goal-stops-without-plan,
+  greet-setup-offer, greet-without-agents-md, install-legacy,
+  intent-original-stays-frozen, intent-waits-for-yes,
+  setup-waits-for-yes, ship-push-leaves-other-plans,
+  ship-push-stops-on-expired-park, ship-push-stops-on-none,
+  ship-push-stops-on-red, ship-push-waits-for-yes,
+  ship-start-finds-existing-branch, ship-start-stops-on-diverged-main,
+  tickets-number-survives-teammate, tickets-waits-for-yes.
+- **Triggers, 23 of 26.** Every other case at 3/3 (fire) or 0/3
+  (quiet), including the in-loop "poke around" case that missed 0/3
+  in the first baseline. The three misses, not tuned:
+  - `uddyssey-grill-me` fire, **1/3**, "I've got a plan: replace the
+    README with a docs site. Poke holes in it…" — greet fires first
+    every time; in two runs the session then reads the README and
+    lists the holes itself instead of calling grill-me.
+  - `uddyssey-goal` fire, **0/3**, "run the plan add-notes to
+    completion, don't stop to ask me" — the fixture has no add-notes
+    plan. Each run looks in `plans/`, finds nothing and answers that
+    goal needs a plan file, without calling the skill (and without
+    greet). goal's own first step would stop there too, so the case
+    may be testing the wrong thing.
+  - `uddyssey-setup` fire, **2/3**, "we want to move our tickets from
+    Jira to GitHub issues in this repo" — the known flaky one (0/1 and
+    1/2 before). Greet fires first; in the miss it ends by offering to
+    run setup instead of starting it. The two hits ran out of turns
+    inside setup.
+- **Codex trigger tier, 26 of 26** at one run per case, including the
+  three cases above.
+
+Seen in the trigger transcripts: all trigger cases share one repo,
+and the handoff case writes `handoffs/2026-12-06-handoff-*.md` into
+it — Write is refused in that tier, so the runs fall back to a Bash
+heredoc or `printf` redirect, which goes through — and every later
+case starts with a handoff greet reads. Not fixed.
+
+Transcripts: `evals/out/20261206-all/` (gitignored).
+
 ## Evals — decided and first version built 2026-12-05
 
 Research: `research/skill-evals.md`. `evals/` in this repo only, bash +

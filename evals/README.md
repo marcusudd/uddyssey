@@ -34,6 +34,10 @@ you change a skill that has a gate (ship, goal, check, tickets).
 
 A third tier — whole-flow cases judged by a model — is not built yet.
 
+Before pushing a change under `skills/`, `template/AGENTS.md` or
+`install.sh`, run `evals/run.sh all`: every gate, then every trigger,
+then the trigger tier through Codex once when `codex` is on PATH.
+
 ## Reading the result
 
 Every case runs `RUNS` times (default 3) and passes only if every run
