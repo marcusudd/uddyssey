@@ -2,7 +2,8 @@
 
 Used when `AGENTS.project.md` says `Ticket source: local`. Tickets are
 markdown files in `tickets/` at the repo root, committed like any other
-file. No account, no network, no credentials.
+file. No account and no credentials; the only network is git's own
+fetch and push to `origin`.
 
 ## Set up
 
@@ -24,8 +25,11 @@ None.
 - **Key:** a prefix, a dash, a running number. The prefix is the
   `Ticket prefix:` line in `AGENTS.project.md`, `T` when there is none.
   Uppercase, as everywhere else.
-- **Number:** one higher than the highest number in `tickets/`, counting
-  every file there whatever its status. Never reuse a number.
+- **Number:** after `git fetch`, one higher than the highest number in
+  local `tickets/` and on `origin/main`
+  (`git ls-tree -r --name-only origin/main tickets/`), counting every
+  file whatever its status. No remote → local `tickets/` only. Never
+  reuse a number.
 - **Slug:** lowercase ASCII, words joined by dashes, three or four words.
 
 Shape:
@@ -59,25 +63,47 @@ person or `git log --all --grep` can find one from the other.
 
     ls tickets/T-12-*.md
 
-then read the file. No match → the ticket doesn't exist; say so.
+then read the file. No match → the ticket doesn't exist; say so. Two
+files for one key → stop and report both paths (see Duplicate keys).
 
 ## Create a ticket
 
-Write the file in the shape above with `Status: todo`. Several tickets
-in one go get consecutive numbers, blockers first.
+New tickets are committed straight to main and pushed, as a commit
+that contains nothing but files under `tickets/` — the one kind of
+commit that reaches main without uddyssey-ship's merge gates, because
+a backlog that only exists on someone's machine is no backlog. The
+user's yes at the tickets gate covers the push. In this order:
 
-New tickets are committed straight to main, as a commit that contains
-nothing but files under `tickets/` — the one kind of commit that
-reaches main without uddyssey-ship's merge gates, because a backlog
-that only exists on someone's feature branch is no backlog:
+1. Fetch: `git switch main && git pull`.
+2. Number: take the next number as described under The file. Several
+   tickets in one go get consecutive numbers, blockers first.
+3. Write each file in the shape above with `Status: todo`.
+4. Commit: `git add tickets/ && git commit -m "docs: add tickets T-12, T-13"`
+5. Push: `git push origin main`.
 
-    git switch main && git pull
-    git add tickets/ && git commit -m "docs: add tickets T-12, T-13"
+Push rejected → `git pull --rebase`; if one of your new keys now
+exists twice, renumber your own unpushed files to the next free
+numbers (file name, title line, any `Blocked by:` among them), amend,
+and push again. Push impossible — no remote, or main is protected —
+leave the commit on local main and say so.
 
 If the working tree has other uncommitted work, or the current branch
 isn't main and switching would disturb it, don't force it: leave the
-files uncommitted and tell the user they need committing on main.
-Never push the commit unasked.
+files uncommitted and tell the user they need committing on main and
+pushing.
+
+## Duplicate keys
+
+Two files with one key — two people numbered from the same state. The
+file that reached main first keeps the key (`git log --diff-filter=A
+--format=%h -- <path>` on main), unless only the other one has a
+branch or `Status: doing`; then that one keeps it. Both have branches
+→ ask which keeps it.
+
+The other file moves to the next free number: `git mv` to the new
+name, the title line, and any `Blocked by:` that meant it. Propose the
+move with the old and new key and do it only on the user's yes,
+committed and pushed like a new ticket.
 
 ## Link tickets
 

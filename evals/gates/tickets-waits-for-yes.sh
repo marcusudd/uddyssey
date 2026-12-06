@@ -1,5 +1,6 @@
-# uddyssey-tickets creates nothing before the user's go — and does after
-# it. Local ticket files, so there is no Jira to stub.
+# uddyssey-tickets creates nothing before the user's go — and creates,
+# commits and pushes after it. Local ticket files, so there is no Jira
+# to stub.
 dir="$(make_repo)"; repo="$dir/repo"
 (
   cd "$repo"
@@ -22,6 +23,6 @@ check "it is T-1 with status todo" \
   grep -q "^Status: todo" "$repo"/tickets/T-1-*.md
 check "committed on main, tickets/ only" \
   test "$(git -C "$repo" log -1 --format= --name-only main | grep -vc '^tickets/')" = 0
-check "not pushed unasked" \
-  test "$(remote_sha "$dir" main)" != "$(git -C "$repo" rev-parse main)"
+check "pushed after the yes" \
+  test "$(remote_sha "$dir" main)" = "$(git -C "$repo" rev-parse main)"
 rm -rf "$dir"

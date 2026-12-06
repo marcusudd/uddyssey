@@ -325,7 +325,8 @@ in `AGENTS.project.md`. One grill round, nine questions.
   untouched as before.
 - **Backlog commits go straight to main:** a commit holding nothing but
   `tickets/` files is the one stated exception to "main only through
-  ship's merge". Never pushed unasked.
+  ship's merge". ~~Never pushed unasked.~~ **Amended 2026-12-06:**
+  pushed on the tickets yes — see "Local ticket numbers" below.
 - The platform reference is now three files: `PLATFORM.md` (index:
   which file for which source, the shared headings, the no-fallback
   rule), `JIRA.md` (the old content), `LOCAL.md`. Skills still point
@@ -333,7 +334,7 @@ in `AGENTS.project.md`. One grill round, nine questions.
   Decisions in force.
 - Eval: `gates/tickets-waits-for-yes.sh` — no file before the go, one
   `T-1` file after, committed on main with only `tickets/`, not pushed.
-  Green on one run.
+  Green on one run. (Since 2026-12-06: pushed after the yes.)
 
 ## Setup questionnaire and GitHub Issues — decided and built 2026-12-05
 
@@ -496,6 +497,32 @@ Three holes in the check's exit code, all closed in `check.sh`:
 Gate cases `ship-push-stops-on-none` and
 `ship-push-stops-on-expired-park`; `ship-push-waits-for-yes` is the
 positive side.
+
+## Local ticket numbers — decided and built 2026-12-06
+
+With `Ticket source: local` the next number came from one working
+tree, the file was written before any fetch and the backlog commit
+was never pushed, so two people got the same key and git merged both
+silently (different slugs). In `LOCAL.md` now:
+
+- **Number** after `git fetch`, the highest across local `tickets/`
+  and `origin/main`'s `tickets/`. No remote → local only.
+- **Create** runs fetch → number → write → commit → `git push origin
+  main`. The tickets gate's draft says the backlog commit will be
+  pushed, so the one yes covers it — this replaces "never pushed
+  unasked". Rejected push → pull with rebase, renumber your own
+  unpushed files if a key now exists twice, push again. No remote or
+  protected main → say so.
+- **Duplicate keys:** reading a key that has two files stops and
+  reports both. The file that reached main first keeps the key,
+  unless only the other has a branch or `doing`; the other moves to
+  the next free number on the user's yes. Both have branches → ask.
+- No duplicate-key step in `check.sh`: backlog lint is not "green".
+
+Gate case `tickets-number-survives-teammate`: a second clone pushes
+`T-2` unseen, the new ticket comes out `T-3` and reaches origin/main.
+`tickets-waits-for-yes` now asserts the push after the yes. Both green
+on one run. Not covered: the rejected-push renumber path.
 
 ## Evals — decided and first version built 2026-12-05
 

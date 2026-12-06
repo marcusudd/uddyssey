@@ -90,7 +90,8 @@ the ticket:
    main by hand. No PRs — CI on every branch push replaces them.
    One exception to "main only through merge mode": a commit that
    holds nothing but local ticket files under `tickets/` goes straight
-   to main, so the backlog never lives on a feature branch.
+   to main and is pushed, on the yes that created the tickets, so the
+   backlog never lives on a feature branch or one machine.
 
 In ticketless mode, steps 1 and 3 change as described above.
 

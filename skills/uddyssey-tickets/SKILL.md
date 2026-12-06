@@ -55,8 +55,10 @@ Each ticket:
 Show the full draft: every ticket verbatim, plus the blocking edges.
 Then ask numbered control questions, each with a recommended answer,
 covering: granularity (any ticket to split or merge?), the blocking
-edges, the order, and anything missing or to cut. The user's go is the
-only path to Create — for a single ticket too.
+edges, the order, and anything missing or to cut. With local ticket
+files, the draft also says the backlog commit will be pushed to main,
+so the one go covers the push. The user's go is the only path to
+Create — for a single ticket too.
 
 ## Create
 
