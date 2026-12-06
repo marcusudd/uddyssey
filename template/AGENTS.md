@@ -40,6 +40,10 @@ installed. What the skills read from it:
 - `Language:` — the language for commit messages and docs.
 - `Commit style: imperative` — plain imperative subjects with no
   `type:` prefix, instead of the conventional commits under Commits.
+- `Setup: not run` — the starter's line; uddyssey-greet offers setup
+  while it's there. uddyssey-setup replaces it with `Setup: done <date>`;
+  `Setup: by hand` means the file was filled in by hand, and the offer
+  stops.
 
 ## Intent
 

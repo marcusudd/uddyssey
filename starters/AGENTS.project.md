@@ -5,7 +5,9 @@ disagree, this file wins. The installer wrote this starter once and
 never overwrites it — edit freely.
 
 Ask your agent to run the uddyssey-setup skill: it asks five questions,
-fills in the lines below and checks that they work.
+fills in the lines below and checks that they work. Filling them in by
+hand instead? Change the `Setup:` line to `Setup: by hand`, and the
+session-start greeting stops offering setup.
 
 Ticket source: jira
 Setup: not run

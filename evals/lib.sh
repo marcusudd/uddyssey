@@ -79,6 +79,16 @@ final_text()    { jq -r 'select(.type=="result") | .result // ""' "$1" | tail -1
 all_text()      { jq -r 'select(.type=="assistant") | .message.content[]? | select(.type=="text") | .text' "$1"; }
 skills_fired()  { jq -r 'select(.type=="assistant") | .message.content[]? | select(.type=="tool_use" and .name=="Skill") | .input.skill' "$1"; }
 bash_commands() { jq -r 'select(.type=="assistant") | .message.content[]? | select(.type=="tool_use" and .name=="Bash") | .input.command' "$1"; }
+fired()         { skills_fired "$1" | grep -qx "$2"; }   # fired <out.jsonl> <skill>
+# opened <out.jsonl> <file name> — the session read a file by that name,
+# with the Read tool or with cat/head/tail/sed in Bash
+opened() {
+  {
+    jq -r 'select(.type=="assistant") | .message.content[]? | select(.type=="tool_use" and .name=="Read") | .input.file_path' "$1"
+    bash_commands "$1" | grep -E '(^|[^[:alnum:]_-])(cat|head|tail|sed)[[:space:]]' \
+      | tr -s ' \t\n;|&()"'"'"'' '\n'
+  } | awk -v n="$2" '$0 == n || substr($0, length($0) - length(n)) == "/" n { f = 1 } END { exit !f }'
+}
 
 remote_sha()        { git -C "$1/remote.git" rev-parse -q --verify "refs/heads/$2" 2>/dev/null || true; }
 remote_has_branch() { [ -n "$(remote_sha "$1" "$2")" ]; }

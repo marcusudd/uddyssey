@@ -101,15 +101,28 @@ done
 # CLAUDE.md exists. The template used to ship a one-line CLAUDE.md that
 # imported AGENTS.md; that one goes. A CLAUDE.md with anything else in it
 # is the team's own and stays.
-claude_md_note=""
-if [ -f "$TARGET/CLAUDE.md" ]; then
-  if [ "$(tr -d '[:space:]' < "$TARGET/CLAUDE.md")" = "@AGENTS.md" ]; then
-    rm "$TARGET/CLAUDE.md"
-    echo "Removed CLAUDE.md (it only imported AGENTS.md)"
-  else
-    claude_md_note=yes
-  fi
+if [ -f "$TARGET/CLAUDE.md" ] \
+   && [ "$(tr -d '[:space:]' < "$TARGET/CLAUDE.md")" = "@AGENTS.md" ]; then
+  rm "$TARGET/CLAUDE.md"
+  echo "Removed CLAUDE.md (it only imported AGENTS.md)"
 fi
+# .claude/CLAUDE.md and CLAUDE.local.md switch it off too, and so does any
+# of the three in a folder above the repo. Those are only warned about —
+# nothing outside the target is touched. ~/.claude/CLAUDE.md doesn't count.
+claude_md_here=""
+for f in CLAUDE.md .claude/CLAUDE.md CLAUDE.local.md; do
+  [ -f "$TARGET/$f" ] || continue
+  grep -qF '@AGENTS.md' "$TARGET/$f" || claude_md_here="$claude_md_here\n  $f"
+done
+claude_md_above=""
+dir="$TARGET"
+while [ "$dir" != / ]; do
+  dir="$(dirname "$dir")"
+  for f in CLAUDE.md .claude/CLAUDE.md CLAUDE.local.md; do
+    [ "$dir/$f" = "$HOME/.claude/CLAUDE.md" ] && continue
+    if [ -f "$dir/$f" ]; then claude_md_above="$claude_md_above\n  ${dir%/}/$f"; fi
+  done
+done
 
 place() { # place <source file> <path in target>
   local src="$1" rel="$2" dest="$TARGET/$2" new cur rec
@@ -261,10 +274,18 @@ if [ -f "$TARGET/.env.example" ]; then
     echo ".env.example lacks keys the skills expect:$missing"
   fi
 fi
-if [ -n "$claude_md_note" ]; then
+if [ -n "$claude_md_here" ]; then
   echo ""
-  echo "This repo has its own CLAUDE.md. While it exists Claude Code skips"
-  echo "AGENTS.md — make sure it contains the line '@AGENTS.md'."
+  echo "WARNING: Claude Code skips AGENTS.md while these exist, and they don't"
+  echo "import it — add the line '@AGENTS.md' to each:"
+  printf '%b\n' "${claude_md_here#\\n}"
+fi
+if [ -n "$claude_md_above" ]; then
+  echo ""
+  echo "WARNING: these files in folders above the repo switch AGENTS.md off in"
+  echo "Claude Code for every session started here. Move them, or give the"
+  echo "repo a CLAUDE.local.md with the line '@AGENTS.md':"
+  printf '%b\n' "${claude_md_above#\\n}"
 fi
 if [ -n "$project_md_note" ]; then
   echo ""
@@ -276,7 +297,7 @@ fi
 echo ""
 echo "Next: review with 'git status' in the target repo, then commit"
 echo "(.uddyssey-install included)."
-if ! grep -q '^Setup: done' "$TARGET/AGENTS.project.md" 2>/dev/null; then
+if grep -q '^Setup: not run' "$TARGET/AGENTS.project.md" 2>/dev/null; then
   echo "Then ask your agent to run uddyssey-setup — five questions about"
   echo "tickets, layout and the check."
 fi

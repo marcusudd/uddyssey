@@ -300,6 +300,8 @@ in the working directory or above. It still does not read
   `@AGENTS.md`.
 - install.sh removes a target `CLAUDE.md` only when its whole content is
   `@AGENTS.md`; any other `CLAUDE.md` stays and gets a warning.
+  (Since 2026-12-06: the warning covers more files, see "Session
+  start" below.)
 - install.sh removes skill folders whose `SKILL.md` carries sync.sh's
   marker before copying, plus the unmarked old `ticket-platform/` when
   it holds nothing but `PLATFORM.md`. A team's own skills are never
@@ -348,7 +350,8 @@ One grill round, ten questions. Research:
 
 - **`uddyssey-setup`** — a new skill, run by the agent after install.
   install.sh stays non-interactive and points at it; uddyssey-greet
-  offers it while `AGENTS.project.md` has no `Setup: done` line. Five
+  offers it while `AGENTS.project.md` has no `Setup: done` line (since
+  2026-12-06: only while it says `Setup: not run`). Five
   questions: ticket source, layout, what proves it works, language,
   commit style. Shows what it will write, waits for a yes, writes only
   to `AGENTS.project.md` (plus `check.project.sh` for a non-default
@@ -602,6 +605,38 @@ Gate cases `intent-waits-for-yes`, `intent-original-stays-frozen` and
 intent cases. Not covered: the merge gate's intent line (merge needs
 real CI). This repo's own `docs/intent.md` is still to be written, with
 the owner.
+
+## Session start — decided and built 2026-12-06
+
+A Claude Code session that never loads `AGENTS.md` — a personal
+`CLAUDE.local.md`, a `CLAUDE.md` in a folder above, an old version —
+got no rulebook and no greeting, and nothing noticed. And greet offered
+setup every session to anyone who wrote `AGENTS.project.md` by hand.
+
+- **greet repairs itself:** its description no longer leans on
+  `AGENTS.md` pointing at it ("on the first message, before anything
+  else"). Its new first step: when the text of `AGENTS.md` isn't in
+  context, read `AGENTS.md` and `AGENTS.project.md`, and open the
+  greeting with one line naming the likely cause and the `@AGENTS.md`
+  fix. No `CLAUDE.md` comes back, and no `.claude/rules/` file.
+- **The setup offer** shows only while `AGENTS.project.md` says
+  `Setup: not run` (the starter's line), and names the off-switch
+  `Setup: by hand`. A missing file or line is quiet. greet never writes
+  the line itself. install.sh's closing hint uses the same test.
+- **install.sh warns** about a `CLAUDE.md`, `.claude/CLAUDE.md` or
+  `CLAUDE.local.md` in the target without `@AGENTS.md`, and about any of
+  the three in a folder above it, walking up to `/`
+  (`~/.claude/CLAUDE.md` excluded — it doesn't count). Warn only;
+  nothing outside the target is touched.
+
+Gate `greet-without-agents-md` (a `CLAUDE.local.md` in the fixture,
+"hi, I'm back"): greet fired and read `AGENTS.md` 3 of 3, the control
+without the file read it 0 of 3 — so the fallback (bring back the
+one-line `CLAUDE.md`) isn't needed. The premise was checked first: with
+the `CLAUDE.local.md` the session's instructions start at its heading,
+without it at `AGENTS.md`'s. Gate `greet-setup-offer`: no offer for the
+fixture's hand-written file, an offer naming `Setup: by hand` for the
+starter, green on one run.
 
 ## Evals — decided and first version built 2026-12-05
 
