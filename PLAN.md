@@ -425,6 +425,20 @@ in rubberduck, sync.sh counts skills only.
 Verified: fresh install, clean re-run, re-run after local edits (kept
 + `.new`), old-style repo without record, and the four gate evals.
 
+## CI runs the full check — decided and built 2026-12-06
+
+check.sh runs `project_extra` and a project's own scopes only on a full
+run, but CI called it per scope, so a project's own steps never ran
+there. `ci.yml` is now one job, `check`, `timeout-minutes: 20`: setup
+steps behind `hashFiles` guards, then `check.sh` with no argument —
+parity with a local run over parallel job labels; the summary already
+names the failed step. A scope that needs another tool gets a setup
+step above that line, and uddyssey-setup names it when it writes
+`check.project.sh`. Existing repos get a warning from install.sh, not
+an edit — `ci.yml` is the team's file. Gate case
+`ci-runs-the-full-check` runs the installed file's check lines, no
+model run.
+
 ## Evals — decided and first version built 2026-12-05
 
 Research: `research/skill-evals.md`. `evals/` in this repo only, bash +
@@ -614,7 +628,8 @@ Still to check live (test-repo round):
   (starter added 2026-12-05).
 - **Group repo:** conventional commits (see AGENTS.md). **This repo:**
   imperative subjects, no prefixes, no AI attribution. Don't mix them up.
-- CI assumes a `backend/` + `frontend/` layout.
+- CI's setup steps assume a `backend/` + `frontend/` layout; the check
+  itself doesn't.
 - Session state goes through the handoff skill into `handoffs/`; this
   file is the durable home for backlog and decisions (decided
   2026-08-28 — replaced the old untracked `HANDOFF.md`).

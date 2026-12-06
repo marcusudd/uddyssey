@@ -231,6 +231,13 @@ if [ -f "$ci" ] && ! grep -q 'uddyssey-check/check.sh' "$ci"; then
   echo "WARNING: .github/workflows/ci.yml doesn't call"
   echo ".agents/skills/uddyssey-check/check.sh — if it points at the old"
   echo "skills/check/ path, CI will fail. Update the path by hand."
+elif [ -f "$ci" ] && ! grep -qE 'uddyssey-check/check\.sh[[:space:]]*$' "$ci"; then
+  echo ""
+  echo "WARNING: .github/workflows/ci.yml only runs check.sh per scope, so"
+  echo "project_extra and the project's own scopes in check.project.sh never"
+  echo "run in CI. Make its last step 'bash .agents/skills/uddyssey-check/check.sh'"
+  echo "with no argument — see template/.github/workflows/ci.yml in the"
+  echo "template repo."
 fi
 if [ -f "$TARGET/.env.example" ]; then
   missing=""

@@ -91,7 +91,7 @@ won't run over what the team has made its own:
 | Skills, `AGENTS.md`, `GUIDE.md` | Updated. If you edited one, yours is kept and the new version lands next to it as `<file>.new`. |
 | `AGENTS.project.md` | A starter the first time (project structure, ticket source). Never touched again. |
 | `check.project.sh` | Never written. Create it to change what "green" means here — another test runner, a migration step, a layout that isn't backend/ + frontend/. The format is in the header of `check.sh`. |
-| `.github/workflows/ci.yml`, `.env.example` | Written once. Add your database or system packages to the CI file freely. |
+| `.github/workflows/ci.yml`, `.env.example` | Written once. Add your database or system packages to the CI file freely. CI runs the full `check.sh`, `check.project.sh` included; install warns when an older CI file runs it per scope. |
 | `docs/uddyssey-feedback.md` | Written once, then yours. |
 | `.gitignore` | Merged. |
 | Old skill folders, a `CLAUDE.md` that only says `@AGENTS.md` | Removed. Claude Code reads `AGENTS.md` directly since v2.1.277, and only while no `CLAUDE.md` exists. |

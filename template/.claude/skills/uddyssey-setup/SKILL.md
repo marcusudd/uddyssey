@@ -77,6 +77,9 @@ structure" section with this repo's real tree, and writes
 `check.project.sh` in the repo root — the format is in the header of
 `../uddyssey-check/check.sh`: one function per scope, each calling
 `run_step <name> <dir> <command...>`. Never edit `check.sh` itself.
+CI runs the same full check, so name any setup step a scope needs in
+`.github/workflows/ci.yml` (a tool to install, a `uv sync` in another
+folder) and show it at the gate with `check.project.sh`.
 
 Nothing built yet: leave the structure section as the starter has it
 and say that the check will have nothing to run until there is code.

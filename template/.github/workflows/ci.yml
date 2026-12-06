@@ -9,51 +9,36 @@
 # The checks themselves live in .agents/skills/uddyssey-check/check.sh — the same
 # script agents and humans run locally. What "green" means for this
 # project is changed in check.project.sh, not here and not in check.sh.
+# The last step runs the full check, exactly as a local run does. A
+# scope in check.project.sh that needs another tool gets its setup step
+# above that line; never give check.sh a scope here.
 name: uddyssey-CI
 
 on:
   push:
 
 jobs:
-  backend:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - if: hashFiles('backend/pyproject.toml') != ''
-        run: uv sync
-        working-directory: backend
-      - if: hashFiles('backend/pyproject.toml') != ''
-        run: bash .agents/skills/uddyssey-check/check.sh backend
-
-  frontend:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
       - if: hashFiles('frontend/package.json') != ''
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - if: hashFiles('frontend/package.json') != ''
-        run: npm ci
-        working-directory: frontend
-      - if: hashFiles('frontend/package.json') != ''
-        run: bash .agents/skills/uddyssey-check/check.sh frontend
-
-  ml:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
       - if: hashFiles('ml/pyproject.toml') != ''
         run: sudo apt-get update && sudo apt-get install -y ffmpeg libgl1
       - if: hashFiles('ml/pyproject.toml') != ''
         run: uv sync
         working-directory: ml
-      - if: hashFiles('ml/pyproject.toml') != ''
-        run: bash .agents/skills/uddyssey-check/check.sh ml
+      - if: hashFiles('backend/pyproject.toml') != ''
+        run: uv sync
+        working-directory: backend
+      - if: hashFiles('frontend/package.json') != ''
+        run: npm ci
+        working-directory: frontend
+      - run: bash .agents/skills/uddyssey-check/check.sh

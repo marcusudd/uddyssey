@@ -68,6 +68,7 @@ install never overwrites:
   `.agents/skills/uddyssey-check/check.sh` shows the format.
 - **`.github/workflows/ci.yml`** — yours after the first install. A
   database service or a system package the tests need goes here.
+  Its last step runs the full `check.sh`, so CI checks what you check.
 
 Don't edit the skill files or `check.sh` directly. If you do, the next
 install keeps your version and puts the new one beside it as `.new` —
