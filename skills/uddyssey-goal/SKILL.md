@@ -24,8 +24,9 @@ ticket's description. No plan file → offer uddyssey-rubberduck
 ## The loop
 
 1. **Start** — uddyssey-ship's start mode (`../uddyssey-ship/SKILL.md`): branch off main,
-   named with the ticket key (ticketless: the slug). Commit the plan file first if it is
-   uncommitted.
+   named with the ticket key (ticketless: the slug). The base is main
+   unless the user named another branch. Commit the plan file first if it is
+   uncommitted. Every stop in start mode is a goal stop (see Stopping).
 2. **Work the plan's Steps, one by one** — delegate as in uddyssey-in-loop's
    Delegation section (`../uddyssey-in-loop/SKILL.md`). After each step, run
    uddyssey-check (`../uddyssey-check/SKILL.md`); when green, commit locally (commit

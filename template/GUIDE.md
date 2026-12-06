@@ -21,7 +21,9 @@ is left:
   where tickets live (Jira, GitHub issues, or markdown files in
   `tickets/`), how the repo is laid out, what proves it works, which
   language you write in, and the commit style — writes the answers to
-  `AGENTS.project.md`, and checks that they work. Commit the result.
+  `AGENTS.project.md`, and checks that they work. Commit the result
+  on main, add the remote and push — a remote is required: ship
+  won't start a branch without a commit on main and an `origin`.
 - **Jira only:** switch on the Jira–GitHub integration at the org
   level. Without it, branch names don't link commits to tickets.
 

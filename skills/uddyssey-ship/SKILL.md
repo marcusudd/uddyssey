@@ -34,16 +34,30 @@ question; the user can decline.
 
 1. Fetch the ticket (platform file) and show its summary. Ticketless:
    show the plan file's header and Steps instead.
-2. `git switch main && git pull`, then branch off:
-   `feature/<KEY>-short-slug`, or `fix/` when the ticket is clearly a
-   bug fix. The key stays uppercase — that is what links the branch and
-   its commits to the ticket. Ticketless: `feature/<slug>` from the
-   plan file's name.
-
-If the ticket has a plan file in `plans/` that is not yet committed,
-the branch's first commit includes it. With local ticket files
-(`Ticket source: local`), that commit also sets the ticket's status to
-`doing`.
+2. Before branching: main has no commit, or there is no `origin`
+   remote → stop and point at the setup section of `GUIDE.md`. Ship
+   never makes the first commit.
+3. `git switch main`, `git fetch origin`, then
+   `git merge --ff-only origin/main`. Not a fast-forward → hard stop:
+   report how far main is ahead and behind
+   (`git rev-list --left-right --count main...origin/main`) and leave
+   it to the user. Never merge, rebase or reset main. Ahead only is
+   fine — unpushed `tickets/` commits are legitimate.
+4. Look for a branch that already exists for this ticket, local or
+   remote: `git branch -a --list '*/<KEY>-*'` (ticketless: exactly
+   `'*/<slug>'`). A match → stop, show it with its last commit
+   (`git log -1 --oneline <branch>`) and offer to switch to it. Never
+   create a second branch for the same ticket.
+5. Branch off main: `feature/<KEY>-short-slug`, or `fix/` when the
+   ticket is clearly a bug fix. The key stays uppercase — that is what
+   links the branch and its commits to the ticket. Ticketless:
+   `feature/<slug>` from the plan file's name. Branch from an unmerged
+   branch instead of main only when the user names it as the base.
+6. If this ticket's plan file in `plans/` is not yet committed, commit
+   it by path (`git add plans/<file>`) as the branch's first commit.
+   With local ticket files (`Ticket source: local`), that commit also
+   sets the ticket's status to `doing`. Another ticket's plan file
+   stays untracked — it goes with that ticket's branch.
 
 ## push — push the current branch
 
@@ -52,7 +66,8 @@ the branch's first commit includes it. With local ticket files
    AGENTS.md (conventional commits). Propose a split into logical
    commits when the diff is clearly several changes; otherwise one
    commit. No ticket key in subjects — the branch name carries the
-   link.
+   link. Add files by path, never `git add -A`: another ticket's plan
+   file in `plans/` stays untracked.
 3. Confirmation gate, then push the current branch to origin.
 
 Recommend a push when something is achieved — a plan step done, a plan
@@ -68,8 +83,10 @@ exceptions — and the user's yes comes before main changes at all:
 2. The branch is pushed and its latest CI run is green — verify
    remotely (`gh run list --branch <branch>` or the API). No CI signal,
    or a red run → stop and report.
-3. `git switch main && git pull`, then the confirmation gate, while
-   main is still untouched: show the diffstat
+3. `git switch main && git pull`. Another unmerged branch contained
+   in this one (`git branch -a --no-merged main --merged <branch>`,
+   apart from this branch itself) → stop: merge that first. Then the
+   confirmation gate, while main is still untouched: show the diffstat
    (`git diff --stat main...<branch>`), the commit list
    (`git log --oneline main..<branch>`) and the word "main", and wait.
    Only the user's yes, given at that moment, unlocks the rest — a no

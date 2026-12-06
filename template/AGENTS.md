@@ -73,6 +73,8 @@ the ticket:
    to the ticket (and how Jira finds them): `feature/PROJ-123-short-description` or
    `fix/PROJ-123-short-description` (e.g. `feature/PROJ-123-login-endpoint`).
    (Agents: the uddyssey-ship skill's start mode creates the branch.)
+   Branch off another unmerged branch only when you name it as the
+   base; that branch then merges to main first.
 4. Work the plan. Agents commit to the branch automatically after each
    green check (`/uddyssey-check` if you use an agent, otherwise
    `bash .agents/skills/uddyssey-check/check.sh` — CI runs the same script on
@@ -91,7 +93,10 @@ the ticket:
    One exception to "main only through merge mode": a commit that
    holds nothing but local ticket files under `tickets/` goes straight
    to main and is pushed, on the yes that created the tickets, so the
-   backlog never lives on a feature branch or one machine.
+   backlog never lives on a feature branch or one machine. A second
+   exception: the very first commit (the template install and setup)
+   goes to main and is pushed by hand — there is no main to merge into
+   yet, and ship needs a commit and an `origin` before it starts.
 
 In ticketless mode, steps 1 and 3 change as described above.
 
@@ -118,6 +123,8 @@ your main session's context lean.
 - Subject: imperative mood, lowercase after the colon, hard limit 72
   chars, no period, no emojis
 - No ticket key in the subject — the branch name carries the ticket link
+- Add files by path, never `git add -A`. Another ticket's plan file in
+  `plans/` stays untracked until that ticket's branch commits it
 - Body only when the why isn't obvious from the diff
 - No AI attribution (`Co-Authored-By: Claude`, "Generated with", etc.)
 - Never `--no-verify`, never force-push shared branches

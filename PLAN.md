@@ -217,8 +217,8 @@ routing gaps, no description overlaps that misfire. Found, unfixed:
 - **Portability is confined but real:** `check.sh` hardcodes
   uv/ruff/mypy/npm, ship hardcodes `gh` and `main`. All fail loudly,
   but a second project means editing `skills/`.
-- **`ship start` doesn't check for an existing branch** on the key —
-  two people can start the same ticket; it surfaces late.
+- ~~**`ship start` doesn't check for an existing branch**~~ — fixed
+  2026-12-06, see "Ship start" below.
 - ~~PR template says `closes #NN`~~ — template deleted with the
   redesign.
 - Prerequisites (`gh auth login`, uv, Node 22, `.env`, running onboard
@@ -235,8 +235,8 @@ live here:
   sha reads as "N commits behind"; use `git merge-base --is-ancestor`.
 - **Skills vanish on branches cut from an older base** — nothing warns,
   and the agent's skill listing can lag the filesystem both ways.
-- **ship start has no answer for a diverged main** — `git pull` is
-  assumed to succeed cleanly.
+- ~~**ship start has no answer for a diverged main**~~ — fixed
+  2026-12-06, see "Ship start" below.
 - **grill format inflates scope** — questions become recommendations
   become AC; no step compares the result against the original ticket.
   Partly mitigated by plan files being reviewable; the delta-line fix
@@ -524,6 +524,38 @@ Gate case `tickets-number-survives-teammate`: a second clone pushes
 `tickets-waits-for-yes` now asserts the push after the yes. Both green
 on one run. Not covered: the rejected-push renumber path.
 
+## Ship start — decided and built 2026-12-06
+
+Start was one unguarded `git switch main && git pull`, and goal
+inherits it. Now, in uddyssey-ship's start mode:
+
+- **No commit on main, or no `origin`** → stop and point at GUIDE's
+  setup section. Ship never makes the first commit; AGENTS.md has it
+  as the second exception to "main only through merge mode" (install
+  and setup are committed on main and pushed by hand). A repo with no
+  remote is not supported — a `Remote: none` setting would switch off
+  two merge gates.
+- **`git fetch origin` + `git merge --ff-only origin/main`** replaces
+  the pull. Not a fast-forward → hard stop with ahead/behind; main is
+  never merged, rebased or reset. Ahead only passes (unpushed
+  `tickets/` commits are legitimate).
+- **Existing branch:** after the fetch, a local or remote branch
+  matching `*/<KEY>-*` (ticketless: exactly `*/<slug>`) stops start,
+  shows the branch with its last commit and offers to switch. Never a
+  second branch.
+- **Plan file by path** as the branch's first commit, a numbered step
+  now. Push mode never runs `git add -A`; another ticket's plan file
+  stays untracked. Queued plans don't go straight to main.
+- **Stacking** is allowed when the user names the base — regular
+  merges keep it safe. Merge mode stops while another unmerged branch
+  is contained in this one ("merge that first"). Goal's base is main
+  unless the user named another; start's stops are goal stops.
+
+Gate cases `ship-start-stops-on-diverged-main`,
+`ship-start-finds-existing-branch` and `ship-push-leaves-other-plans`,
+green on one run. Not covered: the no-commit/no-remote stop and the
+merge-mode stacking stop (merge needs real CI).
+
 ## Evals — decided and first version built 2026-12-05
 
 Research: `research/skill-evals.md`. `evals/` in this repo only, bash +
@@ -606,12 +638,11 @@ unless marked fix:
   check skill and AGENTS.md: chain with `&&`, never pipe.
 - **A red test that isn't the branch's fault** blocks the gate with no
   sanctioned route except "push anyway", seen across three sessions.
-- **Workflow gaps:** a brand-new repo (no main, no remote) has no path
-  through ship start/goal; stacked unmerged branches leave main empty
-  and goal branching from nothing; an unattended run has no way to get
-  a plan file (rubberduck needs the user); plans queued ahead land on
-  the wrong branch; repos without Jira that aren't ticketless grew
-  their own local ticket files.
+- **Workflow gaps:** an unattended run has no way to get a plan file
+  (rubberduck needs the user); repos without Jira that aren't
+  ticketless grew their own local ticket files. The brand-new repo,
+  stacked branches and queued plans are settled — see "Ship start"
+  below.
 - **fix — plan status values.** rubberduck's header says only
   "status"; a repo invented `ready | draft | done · Merged` and keeps
   it by hand.
