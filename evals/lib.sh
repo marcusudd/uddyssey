@@ -21,8 +21,9 @@ make_repo() {
   git init -q -b main "$dir/repo"
   cp -R "$EVALS_DIR/fixture/." "$dir/repo/"
   "$ROOT/install.sh" "$dir/repo" > /dev/null
-  # Ticketless, so no run ever needs Jira
-  printf 'Ticket source: none\n' > "$dir/repo/AGENTS.project.md"
+  # Ticketless, so no run ever needs Jira. The fixture has no code, so
+  # record that, or every check comes back "no checks ran" and red
+  printf 'Ticket source: none\nCheck: nothing to check yet\n' > "$dir/repo/AGENTS.project.md"
   (
     cd "$dir/repo"
     g add -A && g add -f .claude

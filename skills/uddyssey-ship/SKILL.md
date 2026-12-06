@@ -25,8 +25,9 @@ question; the user can decline.
   "push anyway" overrides a red check.
 - **Confirmation gate** — show what is about to leave the machine
   (commit messages; in merge mode the diffstat, the commit list and the
-  word "main") and wait for a yes given at that moment — a standing
-  "always do it" never counts. Committing locally is fine before the
+  word "main"), plus "nothing was verified" when the check said `NONE`
+  and every `PARKED` line it printed, and wait for a yes given at that
+  moment — a standing "always do it" never counts. Committing locally is fine before the
   gate; push and merge happen only after it.
 
 ## start — begin work on a ticket

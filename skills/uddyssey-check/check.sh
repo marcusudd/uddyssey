@@ -20,14 +20,28 @@
 #       a scope of your own: check.sh <name>, and part of a full run
 #
 # Each is a shell function that calls run_step <name> <dir> <command...>.
+#
+# A step that is red for reasons outside the branch can be parked instead:
+#
+#   park_step <name> <until YYYY-MM-DD> <reason>
+#
+# It does not run the step, prints "PARKED  <name> until <date>: <reason>" in
+# every summary, and turns into a FAIL once today is past the date. Park only
+# on the user's say-so; the reason names a ticket or plan.
+#
+# When no step runs at all the result is red, unless AGENTS.project.md has
+# the line "Check: nothing to check yet" (uddyssey-setup writes it for a repo
+# with no code yet).
 set -uo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 
 SCOPE="${1:-all}"
+MYPY_VERSION=2.4.1
 
 names=()
 results=()
+parked=()
 
 run_step() { # run_step <name> <dir> <cmd...>
   local name="$1" dir="$2"
@@ -50,6 +64,21 @@ fail_step() { # fail_step <name> <message>
   results+=(FAIL)
 }
 
+park_step() { # park_step <name> <until YYYY-MM-DD> <reason>
+  local name="$1" until="$2" reason="$3"
+  echo ""
+  echo "=== $name ==="
+  echo "parked until $until: $reason"
+  parked+=("PARKED  $name until $until: $reason")
+  if ! [[ "$until" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+    names+=("$name (park date '$until' is not YYYY-MM-DD)")
+    results+=(FAIL)
+  elif [[ "$(date +%Y-%m-%d)" > "$until" ]]; then
+    names+=("$name (park expired $until)")
+    results+=(FAIL)
+  fi
+}
+
 if [ -f check.project.sh ]; then
   # shellcheck source=/dev/null
   source ./check.project.sh
@@ -67,7 +96,7 @@ if [ "$SCOPE" = "backend" ] || [ "$SCOPE" = "all" ]; then
   elif [ -f backend/pyproject.toml ]; then
     run_step "ruff check"  backend uv run ruff check .
     run_step "ruff format" backend uv run ruff format --check .
-    run_step "mypy"        backend uv run --with mypy mypy --disallow-untyped-defs .
+    run_step "mypy"        backend uv run --with "mypy==$MYPY_VERSION" mypy --disallow-untyped-defs .
     run_step "pytest"      backend uv run pytest
   elif [ "$SCOPE" = "backend" ]; then
     fail_step "backend" "backend/pyproject.toml not found — this repo has no backend/ project to check yet"
@@ -104,7 +133,7 @@ if [ "$SCOPE" = "ml" ] || [ "$SCOPE" = "all" ]; then
   elif [ -f ml/pyproject.toml ]; then
     run_step "ml ruff check"  ml uv run ruff check .
     run_step "ml ruff format" ml uv run ruff format --check .
-    run_step "ml mypy"        ml uv run --with mypy mypy --disallow-untyped-defs .
+    run_step "ml mypy"        ml uv run --with "mypy==$MYPY_VERSION" mypy --disallow-untyped-defs .
     run_step "ml pytest"      ml uv run pytest
   elif [ "$SCOPE" = "ml" ]; then
     fail_step "ml" "ml/pyproject.toml not found — this repo has no ml/ project to check"
@@ -124,10 +153,23 @@ done
 
 echo ""
 echo "=== summary ==="
+for line in "${parked[@]+"${parked[@]}"}"; do
+  echo "$line"
+done
+nothing_yet=no
+if [ -f AGENTS.project.md ] && grep -q '^Check: nothing to check yet' AGENTS.project.md; then
+  nothing_yet=yes
+fi
 if [ "${#names[@]}" -eq 0 ]; then
-  # Nothing failed, but nothing was proven either — don't call this green
-  echo "NONE  no checks ran — nothing here says the repo works"
-  exit 0
+  if [ "$nothing_yet" = yes ]; then
+    # Recorded by setup: there is no code yet. Not red, but nothing was proven
+    echo "NONE  no checks ran — nothing here says the repo works"
+    exit 0
+  fi
+  echo "FAIL  no checks ran — nothing here says the repo works"
+  echo "      Run uddyssey-setup to record how this repo is checked, or write"
+  echo "      check.project.sh in the repo root (format in this script's header)."
+  exit 1
 fi
 status=0
 for i in "${!names[@]}"; do
@@ -136,4 +178,9 @@ for i in "${!names[@]}"; do
     status=1
   fi
 done
+if [ "$nothing_yet" = yes ]; then
+  echo ""
+  echo "Checks ran, so the 'Check: nothing to check yet' line in"
+  echo "AGENTS.project.md is stale — remove it."
+fi
 exit "$status"

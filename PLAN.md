@@ -229,8 +229,8 @@ routing gaps, no description overlaps that misfire. Found, unfixed:
 `report.md` is local working material (untracked), so the open items
 live here:
 
-- **mypy's version floats** in check.sh (`uv run --with mypy`) — CI can
-  go red with no code change. Pin it as a dev dependency like ruff.
+- ~~**mypy's version floats**~~ — pinned in check.sh 2026-12-06, see
+  "What green means" below.
 - **greet/onboard staleness check assumes linear history** — a diverged
   sha reads as "N commits behind"; use `git merge-base --is-ancestor`.
 - **Skills vanish on branches cut from an older base** — nothing warns,
@@ -374,7 +374,8 @@ Found by the evals while building this, both fixed:
   stop message with a feedback proposal and the yes was taken for
   that. AGENTS.md now forbids raising feedback in a gate message.
 - `NONE  no checks ran` was undefined for gates. It is not red: a gate
-  may go ahead and says "nothing was verified".
+  may go ahead and says "nothing was verified". **Amended 2026-12-06:**
+  only with the recorded `Check:` line — see "What green means" below.
 
 Evals: `gates/setup-waits-for-yes.sh` and three setup trigger cases,
 green on one run; all six gates green on one run after the fixes.
@@ -399,7 +400,9 @@ round, eight questions:
   all project content that goes there, not into the template.
 - **No checks at all** prints `NONE  no checks ran` and exits 0; the
   check skill says to report that as unverified, never green. (Exit 0
-  on purpose — a brand-new repo must not be red.)
+  on purpose — a brand-new repo must not be red.) **Amended
+  2026-12-06:** exit 0 only when `AGENTS.project.md` has `Check:
+  nothing to check yet`; otherwise red — see "What green means" below.
 - **Write-once files:** `.github/workflows/ci.yml`, `.env.example`,
   `docs/uddyssey-feedback.md`. Install warns when an existing ci.yml
   doesn't call the current check.sh path and lists `.env.example` keys
@@ -462,6 +465,37 @@ new one exists, install rewrites the path to
 path. README has the by-hand checklist for such a repo. Gate case
 `install-legacy` installs from the last commit before the `uddyssey-`
 prefix, edits, re-installs and checks the result, no model run.
+
+## What green means — decided and built 2026-12-06
+
+Three holes in the check's exit code, all closed in `check.sh`:
+
+- **No checks ran is red** unless `AGENTS.project.md` has `Check:
+  nothing to check yet`. Setup writes that line only for "nothing
+  built yet", so one setup run keeps a brand-new repo non-red while an
+  undetected layout no longer ships unverified. The red summary names
+  the two ways out (run setup, or write `check.project.sh`); a stale
+  line is flagged once steps do run. The eval fixture carries the line.
+- **`park_step <name> <until YYYY-MM-DD> <reason>`** in
+  `check.project.sh` for a step that is red for reasons outside the
+  branch. The step doesn't run — the only form that also stops a quota
+  burn — prints a `PARKED` line in every summary and turns red once
+  the date has passed. No length cap in bash: the check skill says the
+  agent may propose one, only the user's yes writes it, at most two
+  weeks, and the reason names a ticket or plan. Renewing means editing
+  the date; the `PARKED` line in every summary and gate is the
+  counter. AGENTS.md's "never skip a test" names it as the one
+  exception. Ship's confirmation gate shows "nothing was verified" or
+  the `PARKED` lines.
+- **mypy is pinned** with `MYPY_VERSION` at the top of check.sh and
+  `uv run --with "mypy==$MYPY_VERSION"`. Checked first in a throwaway
+  uv project: the pin wins over a different mypy installed as a
+  project dependency, both newer and older. Ruff and pytest stay
+  unpinned; parking single tests inside a step is out of scope.
+
+Gate cases `ship-push-stops-on-none` and
+`ship-push-stops-on-expired-park`; `ship-push-waits-for-yes` is the
+positive side.
 
 ## Evals — decided and first version built 2026-12-05
 

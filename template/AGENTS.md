@@ -168,5 +168,7 @@ Frontend (React / Tailwind):
 
 - Never commit `.env`, credentials, `*.pem` or anything secret
 - Never skip or disable a test to make CI pass — fix it or delete it
-  deliberately
+  deliberately. The one exception is a dated `park_step` in
+  `check.project.sh`, written only on the user's say-so (see the
+  uddyssey-check skill)
 - Never edit applied migration files — create a new migration

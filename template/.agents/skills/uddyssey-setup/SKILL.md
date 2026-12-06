@@ -81,8 +81,11 @@ CI runs the same full check, so name any setup step a scope needs in
 `.github/workflows/ci.yml` (a tool to install, a `uv sync` in another
 folder) and show it at the gate with `check.project.sh`.
 
-Nothing built yet: leave the structure section as the starter has it
-and say that the check will have nothing to run until there is code.
+Nothing built yet: leave the structure section as the starter has it,
+add the line `Check: nothing to check yet` under the setup line, and
+say that the check will have nothing to run until there is code. Write
+that line for this answer only — on any other layout, a check that runs
+nothing is red, as it should be.
 
 ## Verify
 
@@ -91,10 +94,10 @@ and say that the check will have nothing to run until there is code.
    "Set up" section step by step. A step that fails is reported with
    what the user has to do; setup is not done until it passes.
 2. **The check.** Run uddyssey-check. It has to run real steps and come
-   back green. If it says `NONE  no checks ran`, write
-   `Check: nothing to check yet` under the setup line so nobody reads a
-   later green as proof. If it is red, report it — a red check is the
-   project's state, not a setup failure — and still finish.
+   back green — or, for "nothing built yet", say `NONE  no checks ran`.
+   If it is red, report it — a red check is the project's state, not a
+   setup failure — and still finish. `FAIL  no checks ran` on another
+   layout means `check.project.sh` doesn't reach the code; say so.
 
 Only then write the `Setup: done <date>` line.
 

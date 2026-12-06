@@ -25,10 +25,26 @@ red. Never pipe it (`| tail` hides the exit code) and never follow it
 with `;` — a commit or push that depends on it is chained with `&&` or
 run only after you have read the summary.
 
-If the summary says `NONE  no checks ran`, nothing was verified. Report
-it that way — never as green. It is not red either: a gate or a commit
-that depends on the check may go ahead, and says "nothing was verified"
-where it would have said "green".
+When no step runs, the result is red (`FAIL  no checks ran`) unless
+`AGENTS.project.md` has the line `Check: nothing to check yet` — setup
+writes it for a repo with no code yet. Only then does the summary say
+`NONE  no checks ran` and exit zero. Even then nothing was verified:
+report it that way, never as green. A gate or a commit that depends on
+the check may go ahead, and says "nothing was verified" where it would
+have said "green".
+
+## Parking
+
+A step that is red for reasons outside the branch — a broken upstream
+service, a quota, a failure another plan owns — can be parked in
+`check.project.sh` with `park_step <name> <until YYYY-MM-DD> <reason>`
+(format in the script's header). The step doesn't run; it shows as a
+`PARKED` line in every summary and turns red once the date has passed.
+
+- You may propose a park. Only the user's explicit yes writes it.
+- At most two weeks from today.
+- The reason names the ticket or plan that will fix the step.
+- Always relay every `PARKED` line, also when everything else is green.
 
 ## What the project changes
 
@@ -45,7 +61,7 @@ directly.
 
 ## Report
 
-- Relay the summary: PASS or FAIL per step.
+- Relay the summary: PASS or FAIL per step, and every PARKED line.
 - For failed steps only: show the raw output, trimmed to the actual errors.
 - Do not fix anything and do not suggest fixes. Reporting is this skill's
   whole job — what to do about a failure is the user's next decision.
