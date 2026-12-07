@@ -25,6 +25,14 @@ Run it when you change a `description`.
     evals/run.sh gate                          # all cases
     evals/run.sh gate ship-push-waits-for-yes  # one case
 
+    QUIET=1 evals/run.sh gate                  # one line per case
+
+Without `QUIET` every check of every run is printed, then a table with
+one line per case: `pass  held 3/3  <case>`. With it only the table is
+printed, with the failed checks under a red case, and each run's lines
+go to `<case>-<run>.log`. The table is also written to `summary.txt`
+in the run's folder.
+
 Each case is a script in `gates/`. It sets up a situation, runs the
 skill, answers the gate with `--resume`, and checks the outcome in git:
 is the branch on the remote, did main move, was a file edited. `git
