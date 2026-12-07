@@ -32,8 +32,10 @@ generated copies is the floor, not a workaround. Write the skill once in
 `skills/`, run `./sync.sh`, and both copies are rebuilt from it.
 
 Paths confirmed against Codex's and Cursor's own documentation on
-2026-09-01. What hasn't been confirmed yet is a skill actually firing in
-Codex or Cursor; only Claude Code has been run end to end.
+2026-09-01. Since 2026-12-05 the evals also run the trigger tier
+through Codex, and the skills fire there on their descriptions alone
+(26 of 26 on 2026-12-06, one run per case). The gate tier runs on
+Claude Code only. Cursor hasn't been run at all.
 
 ## Layout
 

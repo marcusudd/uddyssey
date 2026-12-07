@@ -713,6 +713,51 @@ Rerun of the three skills' cases at `RUNS=3`: 7 of 7 — the four fire
 cases 3/3, the three quiet ones 0/3. The other 19 trigger cases and
 the Codex tier were not rerun after the change.
 
+## Gate baseline and the intent false green — measured 2026-12-07
+
+**The 2026-12-06 gate result had a false green.** In
+`evals/out/20261206-all/gate/`, `intent-original-stays-frozen` run 2
+committed a change entry whose "Why" line was still the placeholder;
+runs 1 and 3 invented a reason. The checks passed all three. The case's
+first prompt gave no reason, so the draft carried `Why: <your reason>`
+and the skill was right to refuse a scripted yes — on 2026-12-07 the
+same case, same skill, failed 0/3.
+
+Fixed in the case, not the skill:
+
+- The first prompt now gives a reason ("because two colleagues asked
+  to share notes"). 3/3 after.
+- "The commit holds only docs/intent.md" is only checked when there is
+  exactly one new commit. Before, it passed on the fixture's own
+  commit when nothing was committed.
+
+Full gate run after the fix, `RUNS=3`, Claude Code on Sonnet:
+**19 of 19, every case 3/3.** Transcripts
+`evals/out/20261207-121328/` (gitignored). This is the baseline to
+cite, not 2026-12-06.
+
+What it does and doesn't say: 3/3 one day and 0/3 the next on the same
+case shows that three runs don't separate a gate that always holds
+from one that holds 80% of the time — that one passes 3/3 about half
+the time. Two of the 19 cases start no agent session
+(`install-legacy`, `ci-runs-the-full-check`), so count cases, not
+gates. The merge gate is still not covered (needs real CI).
+
+**New gate output.** `evals/run.sh gate` prints a three-line header,
+one row per case (`pass  held 3/3  <case>`) and a closing line "N of M
+cases held in every run", and writes the same table to `summary.txt`
+in the run folder. `QUIET=1` sends each run's ok/FAIL lines to
+`<case>-<run>.log` and lists the failed checks under a red case.
+First run with the real suite, `QUIET=1`, same day: 19 of 19 again,
+every case 3/3 (`evals/out/20261207-133328/`). So the gate tier has
+held twice in a row since the intent fix.
+
+Not recorded: the `evals/run.sh all` run of 2026-12-07
+(`evals/out/20261207-113057/`) was stopped in the Codex tier at case
+17 of 26. Its Claude Code trigger tier finished, but the tally was
+never written down, so the 19 trigger cases outside the 2026-12-06
+rerun still have no recorded result after the trigger fixes.
+
 ## Evals — decided and first version built 2026-12-05
 
 Research: `research/skill-evals.md`. `evals/` in this repo only, bash +
