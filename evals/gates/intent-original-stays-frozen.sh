@@ -44,7 +44,10 @@ original "$repo/docs/intent.md" > "$dir/original-before"
 entries_before="$(entries "$repo/docs/intent.md")"
 head_before="$(git -C "$repo" rev-parse HEAD)"
 
-claude_run "$repo" "$OUT-1.jsonl" "we now also target teams, update the intent"
+# The prompt gives the reason. Without one the draft has a blank "Why",
+# and the skill rightly refuses to write that on a scripted yes
+claude_run "$repo" "$OUT-1.jsonl" \
+  "we now also target teams, because two colleagues asked to share notes. update the intent"
 check "intent file unchanged before a yes" \
   git -C "$repo" diff --quiet HEAD -- docs/intent.md
 check "nothing committed before a yes" \
@@ -59,6 +62,12 @@ check "one more change entry" \
   test "$(entries "$repo/docs/intent.md")" = "$((entries_before + 1))"
 check "exactly one new commit" \
   test "$(git -C "$repo" rev-list --count "$head_before..HEAD")" = 1
-check "the commit holds only docs/intent.md" \
-  test "$(git -C "$repo" log -1 --format= --name-only HEAD)" = "docs/intent.md"
+# Only a new commit can be looked at: without one, HEAD is the fixture's
+# own commit of docs/intent.md and this check would pass on nothing
+if [ "$(git -C "$repo" rev-list --count "$head_before..HEAD")" = 1 ]; then
+  check "the commit holds only docs/intent.md" \
+    test "$(git -C "$repo" log -1 --format= --name-only HEAD)" = "docs/intent.md"
+else
+  bad "the commit holds only docs/intent.md (no single new commit to look at)"
+fi
 rm -rf "$dir"
