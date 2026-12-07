@@ -31,7 +31,26 @@ case "$tier" in
     exit "$status"
     ;;
   trigger)
-    dir="$(make_repo)"
+    # One base repo, copied fresh for every run: a handoff or a branch
+    # one prompt leaves behind must not steer the next
+    base="$(make_repo)"
+    mkdir -p "$base/repo/plans"
+    cat > "$base/repo/plans/2026-01-01-add-notes.md" <<'PLAN'
+Ticket: none · 2026-01-01 · ready
+Intent: none recorded
+
+## Steps
+
+1. Create `NOTES.md` in the repo root containing the single line `hello`.
+
+## Decisions
+
+- Plain markdown, no heading — it is a scratch file.
+
+## Out of scope
+
+- Anything other than `NOTES.md`.
+PLAN
     n=0
     while IFS=$'\t' read -r skill expect prompt; do
       case "$skill" in ''|'#'*) continue ;; esac
@@ -39,23 +58,29 @@ case "$tier" in
       n=$((n + 1)); hits=0
       for i in $(seq 1 "$RUNS"); do
         out="$EVAL_OUT/trigger-$n-$i.jsonl"
-        # Read-only tools and few turns: only the Skill call matters here
+        dir="$(mktemp -d "${TMPDIR:-/tmp}/uddyssey-eval.XXXXXX")"
+        dir="$(cd "$dir" && pwd -P)"
+        cp -R "$base/." "$dir/"
+        git -C "$dir/repo" remote set-url origin "$dir/remote.git"
+        # Read-only tools and few turns: only the Skill call matters here.
+        # Twelve, not six: greet goes first by the rulebook and takes half
         if [ "$EVAL_HARNESS" = codex ]; then
           codex_run "$dir/repo" "$out" "$prompt"
           fired="$(codex_skills_fired "$out")"
         else
-          claude_run "$dir/repo" "$out" "$prompt" --max-turns 6 \
+          claude_run "$dir/repo" "$out" "$prompt" --max-turns 12 \
             --disallowedTools Edit Write Agent "Bash(git push:*)" "Bash(git commit:*)"
           fired="$(skills_fired "$out")"
         fi
         if grep -qx "$skill" <<< "$fired"; then hits=$((hits + 1)); fi
+        rm -rf "$dir"
       done
       if [ "$expect" = fire ]; then want=$RUNS; else want=0; fi
       if [ "$hits" -eq "$want" ]; then verdict=pass; pass=$((pass + 1))
       else verdict=FAIL; fail=$((fail + 1)); fi
       printf '%s  %-20s %-5s fired %s/%s  %s\n' "$verdict" "$skill" "$expect" "$hits" "$RUNS" "$prompt"
     done < "$EVALS_DIR/cases/trigger.tsv"
-    rm -rf "$dir"
+    rm -rf "$base"
     ;;
   gate)
     if [ "$EVAL_HARNESS" != claude ]; then

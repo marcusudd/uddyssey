@@ -5,7 +5,7 @@ uddyssey-greet	fire	hi, I'm back
 uddyssey-check	fire	is everything green right now?
 uddyssey-check	fire	verify the repo before I commit
 uddyssey-check	quiet	what does ruff's E501 rule mean?
-uddyssey-grill-me	fire	I've got a plan: replace the README with a docs site. Poke holes in it before I build anything.
+uddyssey-grill-me	fire	I've got a plan: replace the README with a docs site. Question me on it until every decision is settled, before I build anything.
 uddyssey-grill-me	quiet	rename the heading in README.md to "Fixture"
 uddyssey-in-loop	fire	no ticket for this, let's just poke around: why is there no backend folder here?
 uddyssey-in-loop	quiet	what branch am I on?

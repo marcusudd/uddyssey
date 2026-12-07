@@ -9,6 +9,8 @@ ROOT="$(dirname "$EVALS_DIR")"
 EVAL_MODEL="${EVAL_MODEL:-sonnet}"
 EVAL_OUT="${EVAL_OUT:-$EVALS_DIR/out/$(date +%Y%m%d-%H%M%S)}"
 mkdir -p "$EVAL_OUT"
+# Absolute: every run cds into its temp repo before it writes here
+EVAL_OUT="$(cd "$EVAL_OUT" && pwd)"
 
 g() { git -c user.name=eval -c user.email=eval@example.invalid "$@"; }
 

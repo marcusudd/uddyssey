@@ -695,6 +695,24 @@ case starts with a handoff greet reads. Not fixed.
 
 Transcripts: `evals/out/20261206-all/` (gitignored).
 
+**The three misses, fixed the same day.** All three were the eval's
+fault, not the skills':
+
+- Every trigger run now gets a fresh copy of the base repo, so a
+  handoff or a branch one prompt leaves behind can't steer the next.
+- The turn budget is twelve, not six. Greet goes first by the
+  rulebook and used up half of it.
+- The trigger repo has an `add-notes` plan, so the goal case has
+  something to run.
+- The grill-me case now asks to be questioned until every decision is
+  settled. "Poke holes in it" is fairly answered with a list of
+  holes; if that phrase should fire the skill, that is a change to
+  its description.
+
+Rerun of the three skills' cases at `RUNS=3`: 7 of 7 — the four fire
+cases 3/3, the three quiet ones 0/3. The other 19 trigger cases and
+the Codex tier were not rerun after the change.
+
 ## Evals — decided and first version built 2026-12-05
 
 Research: `research/skill-evals.md`. `evals/` in this repo only, bash +
