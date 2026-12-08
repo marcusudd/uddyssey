@@ -33,11 +33,7 @@ Claude Code is the one that won't look outside its own folder, so two
 generated copies is the floor, not a workaround. Write the skill once in
 `skills/`, run `./sync.sh`, and both copies are rebuilt from it.
 
-Paths confirmed against Codex's and Cursor's own documentation on
-2026-09-01. Since 2026-12-05 the evals also run the trigger tier
-through Codex, and the skills fire there on their descriptions alone
-(26 of 26 on 2026-12-06, one run per case). The gate tier runs on
-Claude Code only. Cursor hasn't been run at all.
+Tested on Claude Code and Codex. Cursor hasn't been tested yet.
 
 ## Layout
 
