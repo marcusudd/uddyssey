@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1280px;height:640px;overflow:hidden}
+  body{background:radial-gradient(120% 90% at 85% 10%,#1d3654 0%,#12243b 45%,#0b1626 100%);
+       font-family:"Avenir Next",Avenir,Helvetica,sans-serif;color:#f3ead8;position:relative}
+  .waves{position:absolute;inset:0}
+  .text{position:absolute;left:88px;top:78px;width:1000px}
+  h1{font-family:"Iowan Old Style",Georgia,serif;font-weight:600;font-size:128px;
+     letter-spacing:-2px;margin:0;line-height:1}
+  .tag{font-size:46px;font-weight:600;color:#eab56b;margin-top:22px}
+  .sub{font-size:27px;color:#a9b8ca;margin-top:16px;line-height:1.4;max-width:900px}
+  .tools{position:absolute;right:88px;top:96px;font-family:Menlo,monospace;font-size:19px;
+         color:#7f93ab;text-align:right;line-height:1.7}
+  .route{position:absolute;left:0;top:0}
+  .stop{font-family:Menlo,monospace;font-size:20px;fill:#c9d4e0}
+</style></head><body>
+<svg class="waves" width="1280" height="640">
+  <g fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="2">
+    <path d="M0 470 q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+    <path d="M0 560 q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+    <path d="M0 610 q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+  </g>
+</svg>
+<div class="text">
+  <h1>Uddyssey</h1>
+  <div class="tag">Thought comes before code.</div>
+  <div class="sub">Agent skills that take every change from idea to <span style="font-family:Menlo,monospace;color:#f3ead8">main</span> — questioned, planned and checked on the way.</div>
+</div>
+<div class="tools">Claude Code<br>Codex<br>Cursor</div>
+<svg class="route" width="1280" height="640">
+  <!-- the voyage -->
+  <path id="voyage" d="M110 530 C 260 470, 360 590, 500 530 S 760 470, 880 530 S 1060 575, 1120 520"
+        fill="none" stroke="#eab56b" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <!-- island: main -->
+  <ellipse cx="1150" cy="533" rx="62" ry="12" fill="#1d3654"/>
+  <path d="M1102 532 Q1150 488 1198 532 Z" fill="#d9a35a"/>
+  <path d="M1150 512 q2 -22 -4 -40" stroke="#3b5d43" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M1146 472 q-16 -6 -30 6 M1146 472 q14 -10 30 0 M1146 472 q-6 -14 -20 -16 M1146 472 q10 -14 24 -12"
+        stroke="#5f9a6a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <g id="stops"></g>
+  <text class="stop" x="1150" y="584" text-anchor="middle" style="fill:#eab56b;font-weight:bold">main</text>
+  <!-- the boat, between plan and branch -->
+  <g id="boat">
+    <path d="M-26 10 L26 10 L18 22 L-18 22 Z" fill="#f3ead8"/>
+    <path d="M0 6 L0 -40 L24 6 Z" fill="#f3ead8"/>
+    <path d="M-3 6 L-3 -32 L-22 6 Z" fill="#c9d4e0"/>
+  </g>
+</svg>
+<script>
+  const path = document.getElementById('voyage'), len = path.getTotalLength();
+  const ns = 'http://www.w3.org/2000/svg', g = document.getElementById('stops');
+  const stops = [['idea',0,1],['grill',.17,-1],['ticket',.34,1],['plan',.52,-1],['branch',.70,1],['check',.86,1]];
+  for (const [name, f, side] of stops) {
+    const p = path.getPointAtLength(len * f);
+    const c = document.createElementNS(ns, 'circle');
+    Object.entries({cx:p.x, cy:p.y, r:9, fill:'#0b1626', stroke:'#eab56b', 'stroke-width':3})
+      .forEach(([k, v]) => c.setAttribute(k, v));
+    const t = document.createElementNS(ns, 'text');
+    Object.entries({x:p.x, y:p.y + (side > 0 ? 44 : -26), 'text-anchor':'middle', class:'stop'})
+      .forEach(([k, v]) => t.setAttribute(k, v));
+    t.textContent = name; g.append(c, t);
+  }
+  const b = path.getPointAtLength(len * .61);
+  document.getElementById('boat').setAttribute('transform', `translate(${b.x} ${b.y - 8})`);
+</script>
+</body></html>

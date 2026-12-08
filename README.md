@@ -1,5 +1,7 @@
 # Uddyssey ⛵
 
+![Uddyssey: thought comes before code. Every change sails from idea through grill, ticket, plan, branch and check to main.](assets/social-preview.png)
+
 A way of working for AI-assisted coding — and the setup that enforces it.
 Thought comes before code: an idea is questioned until it holds, becomes a
 ticket, gets a plan, and only then touches a branch. The skills in this
